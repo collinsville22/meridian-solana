@@ -1,0 +1,12 @@
+[package]
+name = "meridian-math"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deterministic #![no_std] Q64.64 fixed-point Gaussian pm-AMM and SPAN math kernel for Project MERIDIAN"
+
+[dependencies]
+bytemuck.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,46 @@
+# Multi-stage Render Dockerfile for MERIDIAN Backend (Rust SVM FFI + Bun Indexer + 0x02 Oracle Crank)
+FROM rust:1-slim AS rust-builder
+WORKDIR /build
+COPY Cargo.toml ./
+COPY crates ./crates
+COPY programs ./programs
+COPY services/indexer-api/svm-bridge ./services/indexer-api/svm-bridge
+WORKDIR /build/services/indexer-api/svm-bridge
+ENV CARGO_BUILD_JOBS=2
+RUN cargo build --release
+
+FROM oven/bun:1-slim AS runtime
+WORKDIR /app
+
+# Copy workspace manifests first for clean dependency install
+COPY package.json bun.lock ./
+COPY packages/sdk/package.json ./packages/sdk/
+COPY packages/defi-adapters/package.json ./packages/defi-adapters/
+COPY services/indexer-api/package.json ./services/indexer-api/
+COPY apps/terminal/package.json ./apps/terminal/
+COPY services/keeper-mesh/package.json ./services/keeper-mesh/
+COPY services/mm-bot/package.json ./services/mm-bot/
+COPY services/watcher-bot/package.json ./services/watcher-bot/
+
+RUN bun install
+
+# Copy runtime source + Devnet manifest (never secrets)
+COPY packages/sdk ./packages/sdk
+COPY packages/defi-adapters ./packages/defi-adapters
+COPY services/indexer-api/src ./services/indexer-api/src
+COPY services/indexer-api/tsconfig.json ./services/indexer-api/tsconfig.json
+COPY deployments/devnet.json ./deployments/devnet.json
+
+# Copy compiled native Linux x86_64 Rust SVM FFI cdylib
+COPY --from=rust-builder /build/services/indexer-api/svm-bridge/target/release/libmeridian_svm_bridge.so /app/libmeridian_svm_bridge.so
+
+ENV MERIDIAN_SVM_BRIDGE_PATH=/app/libmeridian_svm_bridge.so
+ENV MERIDIAN_DEVNET=1
+ENV HOST=0.0.0.0
+ENV PORT=4000
+ENV MERIDIAN_METADATA_STORE_PATH=/tmp/community-markets.json
+ENV MERIDIAN_MEDIA_DIR=/tmp/market-media
+
+EXPOSE 4000
+
+CMD ["sh", "-c", "bun --smol run /app/packages/sdk/src/render-oracle-crank.ts & exec bun --smol run /app/services/indexer-api/src/index.ts"]

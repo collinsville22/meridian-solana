@@ -1,0 +1,17 @@
+[package]
+name = "meridian-structured-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-copy #![no_std] state, payloads, Intent-Aware OP-AMM DP, 3 flagship structured templates, and Fair-Genesis math for Project MERIDIAN"
+
+[dependencies]
+bytemuck.workspace = true
+meridian-math.workspace = true
+
+[features]
+default = []
+devnet-ids = []
+
+[lints]
+workspace = true

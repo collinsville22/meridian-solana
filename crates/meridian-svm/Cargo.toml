@@ -1,0 +1,45 @@
+[package]
+name = "meridian-svm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Host-linkable Pinocchio zero-copy SVM clearinghouse kernel and integration suite for Project MERIDIAN"
+
+[lib]
+name = "meridian_svm"
+crate-type = ["rlib"]
+
+[dependencies]
+bytemuck.workspace = true
+meridian-math.workspace = true
+meridian-core.workspace = true
+pinocchio = { version = "0.8.4", default-features = false }
+pinocchio-pubkey = { version = "0.2.4", default-features = false }
+pinocchio-token = { version = "0.3.0", default-features = false }
+pinocchio-system = { version = "0.2.3", default-features = false }
+
+[target.'cfg(not(target_os = "solana"))'.dependencies]
+solana-pubkey = { version = "2.3.0", features = ["curve25519"] }
+mollusk-svm = { version = "0.17.1", optional = true }
+mollusk-svm-programs-token = { version = "0.17.1", default-features = false, features = ["token"], optional = true }
+solana-account = { version = "5.0.0", optional = true }
+solana-instruction = { version = "4.0.0", optional = true }
+solana_pubkey_v4 = { package = "solana-pubkey", version = "4.1.0", optional = true }
+solana-sdk-ids = { version = "3.1.0", optional = true }
+
+[features]
+default = []
+bpf-entrypoint = []
+mainnet-strict = []
+devnet-ids = ["meridian-core/devnet-ids"]
+mollusk-bench = [
+    "dep:mollusk-svm",
+    "dep:mollusk-svm-programs-token",
+    "dep:solana-account",
+    "dep:solana-instruction",
+    "dep:solana_pubkey_v4",
+    "dep:solana-sdk-ids",
+]
+
+[lints]
+workspace = true

@@ -1,0 +1,332 @@
+/* Project MERIDIAN V4.5 — Scoped Perps Context Strip, Equation Popover, Pegged & Funding Swap Styles
+ * Strictly scoped to Perps World (zero overlap with global shared CSS files).
+ * Follows Midnight Indigo-Ink / Noon Vellum token ladder, Max-1-Border rule, tabular-nums,
+ * zero backdrop-filter blur, and WCAG AA contrast guards (never --noon-ink on --surface-3).
+ */
+
+/* ============================================================================
+ * 1. 36px Perps Context Strip (Micro-Slab #7 + Jump-CVaR Cooldown #4)
+ * ============================================================================ */
+.perps-context-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-1);
+  box-shadow: var(--elev-card);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.perps-context-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.perps-context-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.perps-context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--r-chip);
+  background-color: var(--surface-3);
+  color: var(--fg-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.perps-context-pill.is-cooldown {
+  background-color: var(--warn-tint);
+  color: var(--warn);
+}
+
+.perps-context-sep {
+  color: var(--fg-3);
+}
+
+.perps-context-stat {
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+
+.perps-context-stat strong {
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.perps-context-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-tab);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  color: var(--fg-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .perps-context-btn {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+}
+
+.perps-context-btn:hover:not(:disabled) {
+  background-color: var(--surface-3);
+  border-color: var(--line-3);
+  color: var(--fg-1);
+}
+
+.perps-context-btn.is-warn {
+  background-color: var(--warn-tint);
+  border-color: color-mix(in oklab, var(--warn) 38%, transparent);
+  color: var(--warn);
+}
+
+.perps-context-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--r-tab);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.perps-context-link:hover {
+  background-color: var(--surface-3);
+  color: var(--fg-1);
+}
+
+/* ============================================================================
+ * 2. Equation Formula Trigger & Live Legs Radix Popover (#5)
+ * ============================================================================ */
+.perps-formula-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  color: var(--o3);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.perps-formula-trigger:hover {
+  background-color: var(--surface-3);
+  color: var(--fg-1);
+  border-color: var(--line-3);
+}
+
+.formula-popover {
+  z-index: var(--z-popover);
+  width: min(340px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border-radius: var(--r-panel);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--elev-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formula-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.formula-popover-title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.formula-popover-eq {
+  padding: 8px 10px;
+  border-radius: var(--r-ctrl-sm);
+  background-color: var(--surface-well);
+  color: var(--fg-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  word-break: break-word;
+}
+
+.formula-popover-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.formula-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ============================================================================
+ * 3. Market Bar Compact Linked Predict Ghost Link
+ * ============================================================================ */
+.perps-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.perps-predict-ghost-link {
+  flex-shrink: 0;
+  gap: 4px;
+  border-radius: var(--r-chip);
+  padding: 0 10px;
+  color: var(--fg-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.perps-predict-ghost-link:hover {
+  background-color: var(--surface-3);
+  color: var(--fg-1);
+}
+
+/* ============================================================================
+ * 4. OrderBookDom Oracle-Pegged Level Tag & Subtle Dot Indicator
+ * ============================================================================ */
+.peg-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--o3);
+  flex-shrink: 0;
+}
+
+.peg-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background-color: var(--o1-tint);
+  color: var(--o1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+ * 5. Order Ticket: Funding Swap Summary & Pegged Effective Price Preview
+ * ============================================================================ */
+.perps-funding-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+  flex-wrap: wrap;
+}
+
+.perps-funding-gate {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--r-chip);
+  background-color: var(--surface-3);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.perps-funding-gate.is-ok {
+  background-color: var(--zenith-tint);
+  color: var(--zenith);
+}
+
+.perps-pegged-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+}
+
+@media (max-width: 1380px) {
+  .perps-predict-ghost-link {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .perps-formula-trigger {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 768px) {
+  .perps-context-btn,
+  .perps-context-link,
+  .perps-predict-ghost-link,
+  .perps-formula-trigger {
+    min-height: 44px;
+    padding: 0 12px;
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+  }
+}

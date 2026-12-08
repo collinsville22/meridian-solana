@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/meridian-math",
+    "crates/meridian-core",
+    "crates/meridian-svm",
+    "crates/meridian-structured-core",
+    "crates/meridian-structured-svm",
+    "programs/meridian-program",
+    "programs/meridian-structured",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+bytemuck = { version = "1.25", default-features = false, features = ["derive", "min_const_generics"] }
+meridian-math = { path = "crates/meridian-math", default-features = false }
+meridian-core = { path = "crates/meridian-core", default-features = false }
+meridian-svm = { path = "crates/meridian-svm", default-features = false }
+meridian-structured-core = { path = "crates/meridian-structured-core", default-features = false }
+meridian-structured-svm = { path = "crates/meridian-structured-svm", default-features = false }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(target_arch, values("bpf", "sbf"))'] }
+
+[workspace.lints.clippy]
+float_arithmetic = "deny"
+
+[profile.dev]
+overflow-checks = true
+
+[profile.test]
+overflow-checks = true
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+overflow-checks = false
+panic = "abort"

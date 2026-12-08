@@ -1,0 +1,20 @@
+[package]
+name = "meridian-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-copy #![no_std] Single-Slab CLOB, Dynamic pm-AMM Router, SPAN Cross-Margin & DCR state machine for Project MERIDIAN"
+
+[dependencies]
+bytemuck.workspace = true
+meridian-math.workspace = true
+
+[dev-dependencies]
+proptest = { version = "=1.6.0", default-features = false, features = ["std", "bit-set"] }
+
+[features]
+default = []
+devnet-ids = []
+
+[lints]
+workspace = true

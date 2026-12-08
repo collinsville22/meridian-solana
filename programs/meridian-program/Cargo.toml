@@ -1,0 +1,23 @@
+[package]
+name = "meridian-program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Minimal Pinocchio zero-copy SBF cdylib entrypoint wrapper for Project MERIDIAN"
+
+[lib]
+name = "meridian_program"
+crate-type = ["cdylib"]
+
+[dependencies]
+meridian-svm.workspace = true
+pinocchio = { version = "0.8.4", default-features = false }
+
+[features]
+default = []
+bpf-entrypoint = ["meridian-svm/bpf-entrypoint"]
+mainnet-strict = ["meridian-svm/mainnet-strict"]
+devnet-ids = ["meridian-svm/devnet-ids"]
+
+[lints]
+workspace = true

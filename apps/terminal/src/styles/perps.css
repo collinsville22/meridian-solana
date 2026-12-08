@@ -1,0 +1,3120 @@
+/* Project MERIDIAN V3.5 — Perps World Institutional Cockpit (Midnight Indigo-Ink & Noon Vellum)
+ * Full-bleed max-w 1600px · 12px gutters · Natural vertical document scroll.
+ * Pure token-driven surfaces and hairlines. Minimum 12px typography throughout.
+ */
+
+:root {
+  --perps-book-w: 280px;
+  --perps-ticket-w: 344px;
+}
+
+@media (max-width: 1380px) {
+  :root {
+    --perps-book-w: 260px;
+    --perps-ticket-w: 320px;
+  }
+}
+
+.perps-page {
+  width: 100%;
+  max-width: var(--max-perps);
+  margin: 0 auto;
+  padding: 12px var(--gutter-perps) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-perps);
+}
+
+/* Upper Cockpit Grid: Left+Center (MarketBar + [Chart | Book]) + Right Sticky Ticket spanning Rows 1–2 */
+.perps-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--perps-ticket-w);
+  gap: var(--gutter-perps);
+  align-items: start;
+}
+
+.perps-main-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-perps);
+  min-width: 0;
+}
+
+.perps-stage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--perps-book-w);
+  gap: var(--gutter-perps);
+  align-items: start;
+}
+
+.col-r {
+  text-align: right;
+  justify-content: flex-end;
+}
+
+/* ============================================================================
+ * 1. 64px Perps Market Bar + Hyperliquid-Style Selector Trigger
+ * ============================================================================ */
+.perps-market-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 6px 12px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-1);
+  box-shadow: var(--elev-card);
+  min-width: 0;
+}
+
+.perps-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.perps-selector-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--r-ctrl);
+  border: 1px solid transparent;
+  background-color: transparent;
+  text-align: left;
+  min-width: 0;
+}
+
+.perps-selector-trigger:hover {
+  background-color: var(--surface-2);
+  border-color: var(--line-1);
+}
+
+.perps-selector-trigger-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.perps-trigger-sub {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perps-selector-trigger-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.perps-selector-trigger-sym {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+.perps-type-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--r-chip);
+  background-color: var(--surface-3);
+  border: 1px solid var(--line-1);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.perps-trigger-caret {
+  color: var(--fg-3);
+  flex-shrink: 0;
+}
+
+.perps-bar-price-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line-1);
+  flex-shrink: 0;
+}
+
+.perps-hero-price,
+.perps-hero-price.num-wide {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+  white-space: nowrap;
+  min-width: 6.5ch;
+}
+
+.perps-bar-stats {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 12px;
+  min-width: 0;
+  overflow: visible;
+  flex-wrap: nowrap;
+}
+
+.perps-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.perps-stat-btn {
+  padding: 4px 6px;
+  border-radius: var(--r-ctrl);
+  text-align: left;
+}
+
+.perps-stat-btn:hover {
+  background-color: var(--surface-2);
+}
+
+.perps-stat-val {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+  color: var(--fg-1);
+}
+
+.perps-health-label-line,
+.perps-health-val-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.perps-hedge-link {
+  flex-shrink: 0;
+  gap: 6px;
+  border-radius: var(--r-chip);
+  padding: 0 14px;
+  background-color: var(--noon-tint);
+  border: 1px solid color-mix(in oklab, var(--noon) 42%, transparent);
+  color: var(--noon-ink);
+  font-weight: 600;
+}
+
+.perps-hedge-link:hover:not(:disabled) {
+  background-color: color-mix(in oklab, var(--noon) 14%, var(--surface-2));
+  border-color: var(--noon);
+  color: var(--noon-ink);
+}
+
+/* V7 Unified Split-Action Hedge Pill: [Hedge SOL-GE-K 52% -> | ↗] */
+.perps-hedge-split {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  height: 32px;
+  border-radius: var(--r-chip);
+  background-color: var(--noon-tint);
+  border: 1px solid color-mix(in oklab, var(--noon) 42%, transparent);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.perps-hedge-split-arm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 10px 0 12px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--noon-ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-hedge-split-arm:hover:not(:disabled) {
+  background-color: color-mix(in oklab, var(--noon) 14%, var(--surface-2));
+  color: var(--noon-ink);
+}
+
+.perps-hedge-split-sep {
+  width: 1px;
+  align-self: stretch;
+  background-color: color-mix(in oklab, var(--noon) 28%, transparent);
+  flex-shrink: 0;
+}
+
+.perps-hedge-split-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 100%;
+  color: var(--noon-ink);
+  flex-shrink: 0;
+  transition: background-color var(--dur-snap) var(--ease);
+}
+
+.perps-hedge-split-jump:hover {
+  background-color: color-mix(in oklab, var(--noon) 16%, var(--surface-2));
+  color: var(--noon-ink);
+}
+
+.perps-create-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-ctrl);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  color: var(--fg-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-snap) var(--ease),
+    border-color var(--dur-snap) var(--ease);
+}
+
+[data-time="noon"] .perps-create-btn {
+  background-color: var(--surface-1);
+}
+
+.perps-create-btn:hover {
+  background-color: var(--surface-3);
+  border-color: var(--line-3);
+}
+
+/* V7 Cross-World Return Ribbon & Formula Perp Slim Strip */
+.perps-return-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-1);
+  border: 1px solid var(--line-1);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+}
+
+.perps-return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--noon-ink);
+  white-space: nowrap;
+}
+
+.perps-return-link:hover {
+  text-decoration: underline;
+}
+
+.perps-formula-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-1);
+  border: 1px solid var(--line-1);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-formula-strip-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.perps-eq-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-xray-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* V7 Grouped Swiss Mono Headers in Market Selector */
+.perps-selector-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  background-color: var(--surface-1);
+  border-top: 1px dashed var(--line-dash, var(--line-2));
+  border-bottom: 1px solid var(--line-1);
+}
+
+.perps-selector-group-head:first-child {
+  border-top: 0;
+}
+
+.perps-selector-apr-sub {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* V7 Funding Swap 2-Cell CAD Readout */
+.perps-funding-cad {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-ctrl-sm);
+  border: 1px solid var(--line-1);
+  background-color: var(--surface-well);
+  overflow: hidden;
+}
+
+.perps-funding-cad-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.perps-funding-cad-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  min-width: 0;
+}
+
+.perps-funding-cad-cell + .perps-funding-cad-cell {
+  border-left: 1px solid var(--line-1);
+}
+
+.perps-funding-cad-val {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.perps-funding-cad-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 10px;
+  border-top: 1px dashed var(--line-dash, var(--line-2));
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-3);
+}
+
+/* V7 Collapsed Cross-Margin Save Highlight & CAD Blueprint Host */
+.perps-risk-summary-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: visible;
+}
+
+.perps-risk-save-tag {
+  color: var(--zenith);
+  font-weight: 620;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-cad-wrap {
+  padding-top: 2px;
+}
+
+/* ============================================================================
+ * 2. Hyperliquid-Style Perps Market Selector Popover & Launch Dialog
+ * ============================================================================ */
+.perps-selector-popover {
+  z-index: var(--z-popover);
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(520px, calc(100dvh - 100px));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-panel);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--elev-raised);
+  overflow: hidden;
+}
+
+.perps-selector-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.perps-selector-search {
+  flex: 1 1 auto;
+  height: 36px;
+}
+
+.perps-launch-btn {
+  flex-shrink: 0;
+  height: 36px;
+}
+
+.perps-selector-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.perps-selector-cols {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.8fr) 0.9fr 0.8fr 1fr 0.9fr;
+  gap: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-3);
+  border-bottom: 1px solid var(--line-1);
+  background-color: var(--surface-1);
+}
+
+.perps-selector-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.perps-selector-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(210px, 1.8fr) 0.9fr 0.8fr 1fr 0.9fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 14px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-1);
+  text-align: left;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.perps-selector-row:last-child {
+  border-bottom: 0;
+}
+
+.perps-selector-row:hover {
+  background-color: var(--surface-3);
+}
+
+.perps-selector-row.is-active {
+  background-color: var(--noon-tint);
+}
+
+.perps-selector-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.perps-selector-name-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.perps-selector-sym-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.perps-selector-sym {
+  font-weight: 620;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+.perps-selector-formula {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--o3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perps-selector-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--fg-3);
+  font-size: 13px;
+}
+
+/* Permissionless Launch Dialog */
+.perps-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background-color: color-mix(in oklab, var(--fg-1) 48%, transparent);
+}
+
+[data-time="midnight"] .perps-dialog-overlay {
+  background-color: color-mix(in oklab, var(--surface-0) 78%, transparent);
+}
+
+.perps-dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: calc(var(--z-drawer) + 1);
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  border-radius: var(--r-card);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--elev-raised);
+  padding: 20px;
+}
+
+.perps-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.perps-dialog-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 620;
+  color: var(--fg-1);
+}
+
+.perps-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.perps-dialog-body .input-box select,
+.perps-ticket-body .input-box select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--fg-1);
+  cursor: pointer;
+}
+
+.perps-dialog-body .input-box select option,
+.perps-ticket-body .input-box select option {
+  background-color: var(--surface-2);
+  color: var(--fg-1);
+}
+
+.perps-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.perps-full-btn {
+  width: 100%;
+}
+
+/* ============================================================================
+ * 3. 544px Chart Stage (44px Toolbar + 500px Plot + Optional 44px SpotStressBar)
+ * ============================================================================ */
+.perps-panel,
+.perps-chart-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 544px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-1);
+  box-shadow: var(--elev-card);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.perps-chart-toolbar {
+  min-height: 44px;
+  height: auto;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 6px 12px;
+  background-color: var(--surface-1);
+  border-bottom: 1px solid var(--line-1);
+}
+
+.perps-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.perps-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+  overflow: visible;
+}
+
+.perps-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  border: 0;
+}
+
+.perps-toolbar-sep {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background-color: var(--line-2);
+  flex-shrink: 0;
+}
+
+.perps-seg-btn {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-tab);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--fg-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-seg-btn:hover:not(:disabled) {
+  color: var(--fg-1);
+  background-color: var(--surface-2);
+}
+
+.perps-seg-btn.is-active {
+  background-color: var(--surface-3);
+  color: var(--fg-1);
+}
+
+.perps-tf-group {
+  gap: 1px;
+}
+
+.perps-tf-group .perps-seg-btn {
+  padding: 0 6px;
+}
+
+.perps-stress-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: var(--r-chip);
+  border: 0;
+  background-color: transparent;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-stress-toggle:hover {
+  color: var(--fg-1);
+}
+
+.perps-stress-toggle.is-active {
+  color: var(--fg-1);
+}
+
+.perps-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+  border-radius: var(--r-chip);
+  background-color: var(--surface-3);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--elev-well);
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-snap) var(--ease),
+    border-color var(--dur-snap) var(--ease);
+}
+
+.perps-switch-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--fg-2);
+  box-shadow: var(--elev-control);
+  transform: translateX(0);
+  transition:
+    transform var(--dur-snap) var(--ease),
+    background-color var(--dur-snap) var(--ease);
+}
+
+.perps-stress-toggle:hover .perps-switch-thumb {
+  background-color: var(--fg-1);
+}
+
+.perps-stress-toggle[aria-checked="true"] .perps-switch-track {
+  background-color: var(--noon-focus);
+  border-color: var(--noon-focus);
+  box-shadow: none;
+}
+
+.perps-stress-toggle[aria-checked="true"] .perps-switch-thumb {
+  background-color: var(--on-fill);
+  transform: translateX(14px);
+}
+
+.perps-switch-label {
+  color: inherit;
+}
+
+.perps-switch-shock {
+  color: var(--noon-ink);
+  font-weight: 600;
+}
+
+.perps-formula-chip {
+  font-size: 13px;
+  color: var(--o3);
+}
+
+.perps-provenance-pill {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  flex-shrink: 0;
+}
+
+.perps-provenance-pill.is-simulated {
+  color: var(--warn);
+}
+
+[data-time="noon"] .perps-provenance-pill {
+  color: var(--fg-1);
+}
+
+[data-time="noon"] .perps-provenance-pill.is-simulated {
+  color: var(--warn-ink);
+}
+
+.perps-chart-plot {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  min-height: 480px;
+  background-color: var(--surface-1);
+}
+
+.perps-lwc-host {
+  width: 100%;
+  height: 500px;
+}
+
+.perps-ohlc-legend {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-ohlc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.perps-reprice-banner {
+  position: absolute;
+  top: 10px;
+  right: 84px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-2);
+  border: 1px solid var(--noon);
+  box-shadow: var(--elev-raised);
+  font-size: 13px;
+}
+
+/* Depth & Payoff Views */
+.perps-depth-host {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  background-color: var(--surface-1);
+}
+
+.perps-depth-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.perps-payoff-stage {
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  padding: 12px 16px 8px;
+  background-color: var(--surface-1);
+}
+
+.perps-payoff-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  min-height: 28px;
+}
+
+.perps-payoff-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perps-payoff-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--fg-1);
+}
+
+.perps-payoff-svg {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  cursor: crosshair;
+}
+
+.perps-payoff-axis-text {
+  fill: var(--fg-3);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.perps-payoff-strike-text {
+  fill: var(--o2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============================================================================
+ * 4. Collapsible 44px SpotStressBar
+ * ============================================================================ */
+.perps-stress-bar {
+  position: relative;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background-color: var(--surface-2);
+  border-top: 1px solid var(--line-1);
+  user-select: none;
+}
+
+.perps-stress-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-stress-slider {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 180px;
+  max-width: 340px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 9px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.perps-stress-chip {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: var(--r-ctrl-sm);
+  background-color: var(--surface-3);
+  border: 1px solid var(--noon);
+  color: var(--fg-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 12;
+  white-space: nowrap;
+}
+
+.perps-stress-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background-color: var(--surface-0);
+  box-shadow: var(--elev-well);
+}
+
+.perps-stress-zero-tick {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 1px;
+  height: 8px;
+  background-color: var(--line-3);
+  transform: translateX(-0.5px);
+}
+
+.perps-stress-fill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 4px;
+  border-radius: 4px;
+  background-color: var(--zenith);
+}
+
+.perps-stress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--fg-1);
+  border: 2px solid var(--noon);
+  pointer-events: none;
+}
+
+.perps-stress-ticks {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  margin-top: 6px;
+  pointer-events: none;
+}
+
+.perps-stress-tick {
+  position: absolute;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-stress-tick.is-start {
+  transform: translateX(0%);
+}
+
+.perps-stress-tick.is-center {
+  transform: translateX(-50%);
+}
+
+.perps-stress-tick.is-end {
+  transform: translateX(-100%);
+}
+
+.perps-stress-tick.is-tick-0 {
+  left: 0%;
+}
+
+.perps-stress-tick.is-tick-33 {
+  left: 33.3333%;
+}
+
+.perps-stress-tick.is-tick-50 {
+  left: 50%;
+}
+
+.perps-stress-tick.is-tick-67 {
+  left: 66.6667%;
+}
+
+.perps-stress-tick.is-tick-100 {
+  left: 100%;
+}
+
+.perps-stress-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-stress-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.perps-stress-pin-active {
+  background-color: var(--noon-tint);
+  border-color: color-mix(in oklab, var(--noon) 35%, transparent);
+  color: var(--noon-ink);
+}
+
+.perps-stress-close {
+  width: 28px;
+  padding: 0;
+}
+
+/* ============================================================================
+ * 5. 544px Exact Quantized OrderBookDom (44 + 28 + 198 + 40 + 198 + 36 = 544px)
+ * ============================================================================ */
+.perps-book-panel {
+  display: flex;
+  flex-direction: column;
+  height: 544px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-1);
+  box-shadow: var(--elev-card);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.perps-book-header {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.perps-book-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.perps-book-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--fg-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-book-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: transparent;
+  transition: background-color var(--dur-snap) var(--ease);
+}
+
+.perps-book-tab:hover {
+  color: var(--fg-1);
+}
+
+.perps-book-tab.is-active {
+  background-color: transparent;
+  color: var(--fg-1);
+}
+
+.perps-book-tab.is-active::after {
+  background-color: var(--fg-1);
+}
+
+.perps-rpi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-chip);
+  background-color: var(--o1-tint);
+  color: var(--o1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-book-colhead {
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1.18fr 0.9fr 0.92fr;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  color: var(--fg-3);
+  border-bottom: 1px solid var(--line-1);
+}
+
+/* Exact 9 rows × 22px = 198px per side */
+.perps-book-side {
+  height: 198px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-rows: repeat(9, var(--row-book));
+  grid-auto-rows: var(--row-book);
+  overflow: hidden;
+}
+
+.perps-book-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.18fr 0.9fr 0.92fr;
+  align-items: center;
+  height: var(--row-book);
+  padding: 0 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  transition: none;
+}
+
+.perps-book-row.is-empty {
+  cursor: default;
+}
+
+.perps-book-row:not(.is-empty):hover {
+  background-color: var(--surface-3);
+}
+
+.perps-depth-bar {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  pointer-events: none;
+  z-index: 0;
+  transition: none;
+}
+
+.perps-depth-rect.is-ask {
+  fill: var(--nadir-tint);
+}
+
+.perps-depth-rect.is-bid {
+  fill: var(--zenith-tint);
+}
+
+[data-time="noon"] .perps-depth-rect.is-ask {
+  fill: color-mix(in oklab, var(--nadir) 10%, transparent);
+}
+
+[data-time="noon"] .perps-depth-rect.is-bid {
+  fill: color-mix(in oklab, var(--zenith) 11%, transparent);
+}
+
+[data-time="noon"] .perps-book-depth.is-ask {
+  background-color: color-mix(in oklab, var(--nadir) 10%, transparent);
+}
+
+[data-time="noon"] .perps-book-depth.is-bid {
+  background-color: color-mix(in oklab, var(--zenith) 11%, transparent);
+}
+
+.perps-book-cell {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.perps-book-px {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-weight: 520;
+}
+
+.perps-own-tick {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background-color: var(--noon);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.perps-inline-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 18px;
+  border-radius: 4px;
+  color: var(--nadir);
+}
+
+.perps-inline-cancel:hover {
+  background-color: var(--nadir-tint-strong);
+}
+
+/* 40px Center Spread Band */
+.perps-book-spread {
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 10px;
+  background-color: var(--surface-2);
+  border-top: 1px solid var(--line-1);
+  border-bottom: 1px solid var(--line-1);
+}
+
+.perps-spread-mid {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 620;
+  color: var(--fg-1);
+  flex-shrink: 0;
+}
+
+.perps-spread-sep {
+  color: var(--fg-3);
+  margin: 0 -4px;
+  flex-shrink: 0;
+}
+
+.perps-spread-meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Trades Tab: 18 whole 24px rows = 432px + 4px padding = 436px */
+.perps-trades-list {
+  height: 436px;
+  flex-shrink: 0;
+  padding: 2px 0;
+  display: grid;
+  grid-auto-rows: 24px;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.perps-trade-row {
+  display: grid;
+  grid-template-columns: 1.18fr 0.9fr 0.92fr;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.perps-trade-row:hover {
+  background-color: var(--surface-3);
+}
+
+.perps-trade-px,
+.perps-trade-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.perps-trade-qty {
+  justify-content: flex-end;
+}
+
+.perps-trade-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.perps-trade-badge.is-whale {
+  background-color: var(--noon-tint);
+  color: var(--noon-ink);
+}
+
+.perps-trade-badge.is-rpi {
+  background-color: var(--o1-tint);
+  color: var(--o1);
+}
+
+.perps-trades-empty {
+  padding: 24px 12px;
+  text-align: center;
+}
+
+/* 34px Footer (+ 2px top/bottom panel border = exact 544px total height) */
+.perps-book-footer {
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background-color: var(--surface-1);
+  border-top: 1px solid var(--line-1);
+}
+
+.perps-clear-levels-btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-ctrl-sm);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--nadir);
+  background-color: var(--nadir-tint);
+}
+
+.perps-clear-levels-btn:hover {
+  background-color: var(--nadir-tint-strong);
+}
+
+/* ============================================================================
+ * 6. Sticky PerpsOrderTicket (<= 550px Market / <= 584px Limit, fits 1280x800!)
+ * ============================================================================ */
+.perps-ticket-panel {
+  position: sticky;
+  top: 68px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  box-shadow: var(--elev-ticket);
+}
+
+.perps-ticket-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Level 1: Clean underline tabs (ZERO pill track, constant weight 500) */
+.perps-ticket-tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-1);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.perps-ticket-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.perps-ticket-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: transparent;
+  transition: background-color var(--dur-snap) var(--ease);
+}
+
+.perps-ticket-tab:hover {
+  color: var(--fg-1);
+}
+
+.perps-ticket-tab.is-active {
+  background-color: transparent;
+  color: var(--fg-1);
+}
+
+.perps-ticket-tab.is-active::after {
+  background-color: var(--fg-1);
+}
+
+.perps-ticket-tab.is-noon {
+  background-color: transparent;
+  color: var(--noon-ink);
+}
+
+.perps-ticket-tab.is-noon::after {
+  background-color: var(--noon-ink);
+}
+
+/* Level 2: Single recessed --surface-0 trough with --h-tab tactile buttons */
+.perps-side-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-0);
+  box-shadow: var(--elev-well);
+}
+
+.perps-side-btn {
+  height: var(--h-tab);
+  border-radius: var(--r-ctrl-sm);
+  border: 0;
+  background-color: transparent;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.perps-side-btn:hover {
+  color: var(--fg-1);
+  background-color: var(--surface-2);
+}
+
+.perps-side-btn.is-zenith {
+  background-color: var(--zenith);
+  border-color: transparent;
+  color: var(--on-fill);
+  box-shadow: var(--elev-cta);
+}
+
+.perps-side-btn.is-zenith:hover {
+  background-color: var(--zenith);
+  color: var(--on-fill);
+}
+
+.perps-side-btn.is-nadir {
+  background-color: var(--nadir);
+  border-color: transparent;
+  color: var(--on-fill);
+  box-shadow: var(--elev-cta);
+}
+
+.perps-side-btn.is-nadir:hover {
+  background-color: var(--nadir);
+  color: var(--on-fill);
+}
+
+/* Level 3: Borderless text tabs ONLY (ZERO grey rail, ZERO full-width bar) */
+.perps-submode-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.perps-submode-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+.perps-submode-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: transparent;
+  transition: background-color var(--dur-snap) var(--ease);
+}
+
+.perps-submode-btn:hover {
+  color: var(--fg-1);
+}
+
+.perps-submode-btn.is-active {
+  background-color: transparent;
+  color: var(--fg-1);
+}
+
+.perps-submode-btn.is-active::after {
+  background-color: var(--fg-1);
+}
+
+/* Borderless inline Market IOC slippage readout */
+.perps-slippage-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Single bordered layer inside ticket: 44px --surface-well input + --elev-input */
+.perps-ticket-body .input-box {
+  height: var(--h-lg);
+  border-radius: var(--r-ctrl);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-well);
+  box-shadow: var(--elev-input);
+}
+
+.perps-ticket-body .input-box:focus-within {
+  border-color: var(--noon-focus);
+  background-color: var(--surface-well);
+  box-shadow: var(--elev-input), var(--input-focus);
+}
+
+.perps-ticket-body .input-box input {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.perps-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perps-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.perps-input-suffix {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-3);
+  flex-shrink: 0;
+}
+
+.perps-inline-link {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--fg-2);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+}
+
+.perps-inline-link:hover {
+  color: var(--fg-1);
+  text-decoration: underline;
+}
+
+.perps-presets-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.perps-preset-btn {
+  height: var(--h-xs);
+  border-radius: var(--r-tab);
+  border: 0;
+  background-color: var(--surface-well);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.perps-preset-btn:hover {
+  background-color: var(--surface-3);
+  color: var(--fg-1);
+}
+
+.perps-rpi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.perps-rpi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+}
+
+.perps-rpi-on {
+  background-color: var(--o1-tint);
+  border-color: color-mix(in oklab, var(--o1) 35%, transparent);
+  color: var(--o1);
+}
+
+.perps-range-slider {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--noon);
+  cursor: pointer;
+}
+
+/* Cross-Margin & Risk Accordion: Crisp rounded control when collapsed, borderless well when expanded */
+.perps-risk-accordion {
+  border-radius: var(--r-ctrl);
+  border: 0;
+  background-color: var(--surface-well);
+  overflow: visible;
+}
+
+.perps-risk-accordion.is-collapsed {
+  border-radius: var(--r-ctrl);
+  background-color: transparent;
+}
+
+.perps-risk-trigger {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-ctrl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.perps-risk-trigger:hover {
+  background-color: var(--surface-3);
+}
+
+.perps-risk-toggle[aria-expanded="false"] {
+  padding: 8px 10px;
+  border-radius: var(--r-ctrl);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-well);
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.perps-risk-toggle[aria-expanded="false"]:hover {
+  background-color: var(--surface-3);
+  border-color: var(--line-3);
+}
+
+.perps-risk-summary {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--fg-1);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+}
+
+.perps-risk-caret {
+  color: var(--fg-3);
+  flex-shrink: 0;
+  transition: transform var(--dur-snap) var(--ease);
+}
+
+.perps-risk-caret.is-open {
+  transform: rotate(180deg);
+}
+
+.perps-risk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 12px 10px;
+  border-top: 0;
+}
+
+.perps-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-alert-line {
+  padding: 8px 10px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--nadir-tint);
+  border: 1px solid color-mix(in oklab, var(--nadir) 32%, transparent);
+  color: var(--nadir);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+}
+
+.perps-submit-btn {
+  position: relative;
+  width: 100%;
+  min-height: var(--h-cta);
+  height: auto;
+  padding: 8px 14px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  box-shadow: var(--elev-cta);
+}
+
+.perps-submit-btn:disabled {
+  opacity: 1;
+  background-color: var(--surface-well);
+  border: 1px solid var(--line-2);
+  color: var(--fg-2);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.perps-hold-progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.perps-hold-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.perps-hold-progress::-webkit-progress-value {
+  background-color: color-mix(in oklab, var(--on-fill) 22%, transparent);
+}
+
+.perps-hold-progress::-moz-progress-bar {
+  background-color: color-mix(in oklab, var(--on-fill) 22%, transparent);
+}
+
+.perps-sheet-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.perps-sheet-kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-1);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+}
+
+.perps-sheet-kv:last-child {
+  border-bottom: 0;
+}
+
+.perps-sheet-kv .num {
+  color: var(--fg-1);
+  font-weight: 550;
+}
+
+.perps-sheet-xray {
+  padding: 8px 10px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--fg-2);
+  word-break: break-word;
+}
+
+.perps-sheet-cancel {
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.execution-sheet[data-pillar="perps"] .perps-sheet-kv {
+  color: color-mix(in oklab, var(--sheet-ink) 80%, transparent);
+  border-bottom-color: color-mix(in oklab, var(--sheet-ink) 22%, transparent);
+}
+
+.execution-sheet[data-pillar="perps"] .perps-sheet-kv .num {
+  color: var(--sheet-ink);
+}
+
+.execution-sheet[data-pillar="perps"] .perps-sheet-xray {
+  background-color: color-mix(in oklab, var(--sheet-ink) 12%, transparent);
+  border-color: color-mix(in oklab, var(--sheet-ink) 22%, transparent);
+  color: var(--sheet-ink);
+}
+
+.execution-sheet[data-pillar="perps"] .perps-sheet-cancel {
+  color: var(--sheet-ink);
+  border-color: color-mix(in oklab, var(--sheet-ink) 28%, transparent);
+  background-color: color-mix(in oklab, var(--sheet-ink) 12%, transparent);
+}
+
+.execution-sheet[data-pillar="perps"] .perps-sheet-cancel:hover:not(:disabled) {
+  background-color: color-mix(in oklab, var(--sheet-ink) 20%, transparent);
+  color: var(--sheet-ink);
+}
+
+.perps-submit-label {
+  position: relative;
+  z-index: 1;
+}
+
+.perps-account-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-1);
+  min-width: 0;
+}
+
+.perps-account-jito {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perps-jito-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-jito-inline .num-cond,
+.perps-account-strip .num-cond {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-jito-inline .chip {
+  min-height: 20px;
+  padding: 0 7px;
+  border: 0;
+  background-color: var(--surface-well);
+}
+
+.perps-xray-block {
+  padding: 6px 8px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-0);
+  border: 1px solid var(--line-1);
+  color: var(--fg-3);
+  font-size: 12px;
+  line-height: 16px;
+  word-break: break-word;
+}
+
+/* Native V5 styling for embedded AtomicPairLegB inside PerpsOrderTicket (zero pill soup) */
+.perps-ticket-body .pair-leg-b {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-well);
+  border: 0;
+}
+
+.perps-ticket-body .pair-leg-b .input-box,
+.pair-leg-b .input-box {
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+}
+
+.perps-ticket-body .pair-leg-card,
+.pair-leg-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-ctrl-sm);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-1);
+  overflow: hidden;
+}
+
+.perps-ticket-body .pair-leg-row,
+.pair-leg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.perps-ticket-body .pair-leg-row + .pair-leg-row,
+.pair-leg-row + .pair-leg-row {
+  border-top: 1px solid var(--line-1);
+}
+
+.pair-leg-sym {
+  font-weight: 600;
+  color: var(--fg-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pair-leg-side {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pair-leg-qty {
+  min-width: 32px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.pair-margin-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--r-ctrl-sm);
+  border: 1px solid var(--line-1);
+  background-color: var(--surface-2);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pair-margin-summary.has-savings {
+  border-color: color-mix(in oklab, var(--zenith) 30%, var(--line-1));
+}
+
+.pair-margin-primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pair-margin-summary.has-savings .pair-margin-primary {
+  color: var(--zenith);
+}
+
+.pair-margin-sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-3);
+  white-space: normal;
+}
+
+.perps-ticket-body .kv-row,
+.perps-ticket-body .field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+}
+
+.perps-ticket-body .pane-heading {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.perps-ticket-body .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perps-ticket-body .seg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.perps-ticket-body .seg-btn {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--r-ctrl-sm);
+  border: 1px solid var(--line-1);
+  background-color: var(--surface-2);
+  color: var(--fg-2);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.perps-ticket-body .seg-btn.is-up {
+  background-color: var(--zenith-tint);
+  border-color: color-mix(in oklab, var(--zenith) 35%, transparent);
+  color: var(--zenith);
+}
+
+.perps-ticket-body .seg-btn.is-down {
+  background-color: var(--nadir-tint);
+  border-color: color-mix(in oklab, var(--nadir) 35%, transparent);
+  color: var(--nadir);
+}
+
+.perps-ticket-body .seg-btn.is-signal {
+  background-color: var(--noon-tint);
+  border-color: color-mix(in oklab, var(--noon) 35%, transparent);
+  color: var(--noon-ink);
+}
+
+.perps-ticket-body .chip-ice,
+.perps-chip-o1 {
+  background-color: var(--o1-tint);
+  border-color: color-mix(in oklab, var(--o1) 30%, transparent);
+  color: var(--o1);
+}
+
+.perps-ticket-body .btn-xs {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.perps-ticket-body .input-suffix {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+
+.perps-ticket-body .alert-line {
+  padding: 8px 10px;
+  border-radius: var(--r-ctrl-sm);
+  background-color: var(--nadir-tint);
+  color: var(--nadir);
+  font-size: 13px;
+}
+
+.perps-ticket-body .xray-block {
+  padding: 6px 8px;
+  border-radius: var(--r-ctrl-sm);
+  background-color: var(--surface-0);
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ============================================================================
+ * 7. Full-Width Scrollable Account Dock (min-height 360px, 48px rows)
+ * ============================================================================ */
+.perps-account-dock {
+  width: 100%;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-1);
+  box-shadow: var(--elev-card);
+  overflow: hidden;
+}
+
+.perps-dock-head {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.perps-dock-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.perps-dock-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+.perps-dock-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: transparent;
+  transition: background-color var(--dur-snap) var(--ease);
+}
+
+.perps-dock-tab:hover {
+  color: var(--fg-1);
+  background-color: transparent;
+}
+
+.perps-dock-tab.is-active {
+  background-color: transparent;
+  color: var(--fg-1);
+}
+
+.perps-dock-tab.is-active::after {
+  background-color: var(--fg-1);
+}
+
+.perps-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-chip);
+  background-color: var(--surface-3);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.perps-dock-head-right {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+
+.perps-replace-btn {
+  background-color: var(--noon-tint);
+  border-color: color-mix(in oklab, var(--noon) 32%, transparent);
+  color: var(--noon-ink);
+}
+
+.perps-cross-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-1);
+}
+
+.perps-dock-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.perps-dock-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.perps-dock-table th {
+  height: 36px;
+  padding: 0 16px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--fg-3);
+  border-bottom: 1px solid var(--line-1);
+  white-space: nowrap;
+}
+
+.perps-dock-table th.col-r,
+.perps-dock-table td.col-r {
+  text-align: right;
+}
+
+.perps-dock-table td {
+  height: var(--row-dock);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-1);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+.perps-dock-table tbody tr:hover {
+  background-color: var(--surface-2);
+}
+
+.perps-dock-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.perps-dock-market-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px;
+  border-radius: var(--r-ctrl-sm);
+}
+
+.perps-dock-market-btn:hover {
+  background-color: var(--surface-3);
+}
+
+.perps-dock-sym {
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.perps-dock-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.perps-reduce-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.perps-reduce-input {
+  width: 84px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--r-ctrl-sm);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-well);
+  box-shadow: var(--elev-input);
+  color: var(--fg-1);
+  text-align: right;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.perps-dock-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--fg-3);
+  font-size: 13px;
+}
+
+.perps-dock-empty-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* V7.4 Selector Graduation Pill & Perps Market Pulse Dock Sub-Views */
+.perps-grad-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--r-chip);
+  border: 1px solid color-mix(in oklab, var(--noon) 32%, var(--line-1));
+  background-color: var(--noon-tint);
+  color: var(--noon-ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.perps-grad-pill.is-ready {
+  border-color: color-mix(in oklab, var(--zenith) 34%, var(--line-1));
+  background-color: var(--zenith-tint);
+  color: var(--zenith);
+}
+
+.perps-pulse-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line-1);
+  background-color: var(--surface-well);
+}
+
+[data-time="noon"] .perps-pulse-subbar {
+  background-color: var(--surface-1);
+}
+
+.perps-pulse-subbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perps-pulse-meta {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.perps-grad-market-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.perps-grad-cad {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.perps-grad-cad-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--fg-2);
+}
+
+.perps-grad-cad-pct {
+  font-weight: 620;
+  color: var(--fg-1);
+}
+
+.perps-grad-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.perps-grad-track {
+  width: 100%;
+  height: 3px;
+  border-radius: var(--r-bar);
+  background-color: var(--surface-3);
+  overflow: hidden;
+}
+
+.perps-grad-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-bar);
+  transition: width var(--dur-bar) var(--ease);
+}
+
+.perps-grad-fill.is-ckpt {
+  background-color: var(--o1);
+}
+
+.perps-grad-fill.is-fees {
+  background-color: var(--noon);
+}
+
+.perps-grad-fill.is-done {
+  background-color: var(--zenith);
+}
+
+.perps-grad-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: var(--r-bar);
+  appearance: none;
+  background-color: var(--surface-3);
+  overflow: hidden;
+}
+
+.perps-grad-progress::-webkit-progress-bar {
+  background-color: var(--surface-3);
+  border-radius: var(--r-bar);
+}
+
+.perps-grad-progress.is-ckpt::-webkit-progress-value {
+  background-color: var(--o1);
+  border-radius: var(--r-bar);
+}
+
+.perps-grad-progress.is-fees::-webkit-progress-value {
+  background-color: var(--noon);
+  border-radius: var(--r-bar);
+}
+
+.perps-grad-progress.is-done::-webkit-progress-value {
+  background-color: var(--zenith);
+}
+
+.perps-grad-progress.is-ckpt::-moz-progress-bar {
+  background-color: var(--o1);
+}
+
+.perps-grad-progress.is-fees::-moz-progress-bar {
+  background-color: var(--noon);
+}
+
+.perps-grad-progress.is-done::-moz-progress-bar {
+  background-color: var(--zenith);
+}
+
+.perps-grad-blocked-chip {
+  background-color: var(--surface-3);
+  border-color: var(--line-2);
+  color: var(--fg-2);
+}
+
+.perps-grad-bond-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+/* V7.3 Noon-mode Paper-on-Vellum surface lift for Perps cockpit planes */
+[data-time="noon"] .perps-market-bar,
+[data-time="noon"] .perps-chart-stage,
+[data-time="noon"] .perps-book-panel,
+[data-time="noon"] .perps-ticket-panel,
+[data-time="noon"] .perps-account-dock {
+  background-color: var(--surface-2);
+}
+
+/* ============================================================================
+ * 8. Mobile <= 1024px Bottom Long/Short Bar & Radix 85dvh Bottom-Sheet
+ * ============================================================================ */
+.perps-mobile-bar {
+  display: none;
+}
+
+.perps-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background-color: color-mix(in oklab, var(--fg-1) 48%, transparent);
+}
+
+[data-time="midnight"] .perps-sheet-overlay {
+  background-color: color-mix(in oklab, var(--surface-0) 78%, transparent);
+}
+
+.perps-sheet-content {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--z-drawer) + 1);
+  height: 85dvh;
+  max-height: 85dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background-color: var(--surface-2);
+  border-top: 1px solid var(--line-2);
+  box-shadow: var(--elev-raised);
+  overflow: hidden;
+}
+
+.perps-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-1);
+  flex-shrink: 0;
+}
+
+.perps-sheet-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 620;
+  color: var(--fg-1);
+}
+
+.perps-sheet-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 24px;
+}
+
+/* ============================================================================
+ * 9. Responsive Breakpoints
+ * ============================================================================ */
+@media (max-width: 1480px) {
+  .perps-market-bar {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .perps-bar-left {
+    gap: 8px;
+  }
+
+  .perps-bar-price-block {
+    padding-left: 10px;
+    gap: 6px;
+  }
+
+  .perps-bar-stats {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1380px) {
+  .perps-trigger-sub {
+    max-width: 180px;
+  }
+
+  .perps-bar-left {
+    gap: 8px;
+  }
+
+  .perps-bar-price-block {
+    padding-left: 10px;
+    gap: 6px;
+  }
+
+  .perps-hero-price,
+  .perps-hero-price.num-wide {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .perps-bar-stats {
+    gap: 10px;
+  }
+
+  .perps-stat-btn {
+    padding: 3px 5px;
+  }
+
+  .perps-stat-val {
+    font-size: 13px;
+  }
+
+  .perps-market-bar .btn.perps-hedge-link {
+    padding: 0 12px;
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .perps-chart-toolbar {
+    padding: 6px 8px;
+    gap: 6px 8px;
+  }
+
+  .perps-toolbar-left {
+    gap: 5px;
+  }
+
+  .perps-seg-btn {
+    padding: 0 5px;
+  }
+
+  .perps-tf-group .perps-seg-btn {
+    padding: 0 4px;
+  }
+
+  .perps-stress-toggle {
+    gap: 6px;
+  }
+
+  .perps-stress-bar {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .perps-stress-readout {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .perps-formula-chip + .perps-provenance-pill {
+    display: none;
+  }
+
+  .perps-book-header {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .perps-book-tabs {
+    gap: 10px;
+  }
+
+  .perps-rpi-pill {
+    padding: 0 6px;
+    gap: 3px;
+  }
+
+  .perps-book-spread {
+    padding: 0 8px;
+  }
+
+  .perps-ticket-panel {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 1359px) {
+  .perps-stat-vol {
+    display: none;
+  }
+
+  .perps-trigger-sub {
+    max-width: 148px;
+  }
+
+  .perps-hedge-split-arm {
+    padding: 0 8px 0 10px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .perps-stage-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .perps-market-bar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  .perps-bar-stats {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+    row-gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-1);
+  }
+}
+
+@media (max-width: 1160px) {
+  .perps-market-bar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  .perps-bar-stats {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+    row-gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .perps-page {
+    padding-bottom: 84px;
+  }
+
+  .perps-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .perps-ticket-panel {
+    display: none;
+  }
+
+  .perps-mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-header);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px 16px;
+    background-color: var(--surface-1);
+    border-top: 1px solid var(--line-2);
+  }
+}
+
+@media (max-width: 900px) {
+  .perps-page,
+  .perps-workspace {
+    padding-bottom: calc(var(--mobile-nav-h) + 88px);
+  }
+
+  .perps-mobile-bar {
+    bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 640px) {
+  .perps-page,
+  .perps-workspace {
+    padding: 8px 8px calc(var(--mobile-nav-h) + 88px);
+  }
+
+  .perps-reprice-banner {
+    top: 40px;
+    right: 12px;
+  }
+
+  .perps-bar-left {
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    justify-content: space-between;
+  }
+
+  .perps-bar-price-block {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .perps-hero-price,
+  .perps-hero-price.num-wide {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .perps-selector-cols,
+  .perps-selector-row {
+    grid-template-columns: minmax(150px, 1.5fr) 0.9fr 0.8fr;
+  }
+
+  .perps-selector-cols > :nth-child(n + 4),
+  .perps-selector-row > :nth-child(n + 4) {
+    display: none;
+  }
+
+  .perps-chart-toolbar {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .perps-toolbar-left {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .perps-toolbar-sep {
+    display: none;
+  }
+
+  .perps-stress-bar {
+    height: auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .perps-hedge-split {
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .perps-hedge-split-arm {
+    min-height: 44px;
+    padding: 0 12px;
+    flex: 1 1 auto;
+  }
+
+  .perps-hedge-split-jump,
+  a.perps-hedge-split-jump {
+    min-height: 44px;
+    min-width: 44px;
+    width: 44px;
+  }
+
+  .perps-create-btn,
+  .perps-return-link {
+    min-height: 44px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .perps-seg-btn,
+  .perps-tf-group .perps-seg-btn,
+  .perps-page .segmented-item {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+  }
+
+  .perps-stress-toggle,
+  .perps-book-tab,
+  .perps-clear-levels-btn,
+  .perps-ticket-tab,
+  .perps-submode-btn,
+  .perps-preset-btn,
+  .perps-ticket-body .seg-btn,
+  .perps-ticket-body .btn-xs,
+  .perps-inline-link,
+  .perps-dock-market-btn,
+  .perps-dock-actions .btn,
+  .perps-risk-trigger {
+    min-height: 44px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .perps-ticket-body .input-box,
+  .perps-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .perps-page select,
+  .perps-ticket-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .perps-ticket-panel select,
+  .perps-account-dock input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .perps-account-dock select {
+    min-height: 44px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

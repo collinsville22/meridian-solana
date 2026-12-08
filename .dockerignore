@@ -1,0 +1,12 @@
+node_modules
+target
+.cargo-meridian-target
+apps/terminal/dist
+data/market-media
+deployments/community-markets.json
+.git
+*.log
+*.mp4
+*.png
+*.ogg
+*.wav

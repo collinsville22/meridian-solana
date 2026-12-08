@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["bun"],
+    "paths": {
+      "@meridian/sdk": ["../sdk/src/index.ts"],
+      "@meridian/sdk/*": ["../sdk/src/*.ts"],
+      "@solana/web3.js": [
+        "./node_modules/@solana/web3.js",
+        "../sdk/node_modules/@solana/web3.js"
+      ]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

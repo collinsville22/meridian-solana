@@ -1,0 +1,32 @@
+[package]
+name = "meridian-svm-bridge"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Native host FFI cdylib bridging Bun indexer-api to Pinocchio meridian-program SVM kernel"
+
+[workspace]
+
+[lib]
+name = "meridian_svm_bridge"
+crate-type = ["cdylib"]
+
+[dependencies]
+bytemuck = { version = "1.25", default-features = false, features = ["derive", "min_const_generics"] }
+meridian-math = { path = "../../../crates/meridian-math", default-features = false }
+meridian-core = { path = "../../../crates/meridian-core", default-features = false }
+meridian-program = { package = "meridian-svm", path = "../../../crates/meridian-svm", default-features = false }
+meridian-structured-core = { path = "../../../crates/meridian-structured-core", default-features = false }
+meridian-structured-svm = { path = "../../../crates/meridian-structured-svm", default-features = false }
+
+[profile.dev]
+overflow-checks = true
+
+[profile.test]
+overflow-checks = true
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+overflow-checks = true

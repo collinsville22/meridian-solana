@@ -1,0 +1,862 @@
+/* Project MERIDIAN V4.5 — Targeted Scoped Additions
+ * Strictly token-driven (ZERO hex literals, ZERO backdrop-filter blur, ZERO 100vh traps,
+ * ZERO --noon-ink on --surface-3, Max-1-Border rule preserved).
+ */
+
+/* P1-10: Subtle Header Network Pill (--surface-well / --fg-2, WCAG AA in Noon & Midnight) */
+.header-network-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line-1);
+  background-color: var(--surface-well);
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+/* P0-5: 3-column Buy · Sell · Range underline tabs in PredictOutcomeTicket */
+.ticket-seg-header.is-3col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ticket-range-pickers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ticket-range-picker-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ticket-range-picker-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  color: var(--fg-3);
+}
+
+.ticket-range-select-box {
+  height: 40px;
+  padding: 0 10px;
+  border-radius: var(--r-well);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-well);
+  box-shadow: none;
+}
+
+.ticket-range-select-box:focus-within {
+  border-color: var(--noon-focus);
+}
+
+.ticket-range-select-box select {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--fg-1);
+}
+
+/* P1-8: PredictProbabilityChart Inline CLOB vs pm-AMM Depth View (zero layout shift) */
+.predict-depth-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 4px 4px;
+  gap: 10px;
+}
+
+.predict-depth-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fg-2);
+}
+
+.predict-depth-legend-items {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.predict-depth-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 550;
+}
+
+.predict-depth-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.predict-depth-swatch.is-clob {
+  background-color: var(--o1);
+}
+
+.predict-depth-swatch.is-amm {
+  background-color: var(--o2);
+}
+
+.predict-depth-svg {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.predict-depth-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  font-size: 14px;
+  color: var(--fg-3);
+}
+
+/* P1-8: Concise OR-pm-AMM Telemetry Hairline KV Row in Order Book Tab */
+.predict-or-telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border-radius: var(--r-well);
+  background-color: var(--surface-well);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--fg-2);
+}
+
+/* P1-5: DCR Challenge Counter-Outcome Picker Row */
+.dcr-challenge-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dcr-outcome-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-chip);
+  background-color: var(--surface-well);
+}
+
+.dcr-outcome-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-chip);
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 560;
+}
+
+.dcr-outcome-btn:hover {
+  color: var(--fg-1);
+}
+
+.dcr-outcome-btn.is-active {
+  background-color: var(--surface-2);
+  color: var(--fg-1);
+  box-shadow: var(--elev-control);
+}
+
+.dcr-spec-link {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
+.dcr-spec-link:hover {
+  color: var(--noon-ink);
+}
+
+/* P1-3: Crisp 1-line Anomaly Cooldown Warning on Withdraw Tab */
+.collateral-cooldown-warn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-ctrl);
+  background-color: var(--warn-tint);
+  color: var(--warn);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 550;
+}
+
+/* P1-6: Crisp + New Subaccount Button next to Subaccount Switcher */
+.subaccount-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+  gap: 4px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  color: var(--fg-1);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.subaccount-add-btn:hover:not(:disabled) {
+  background-color: var(--surface-3);
+  color: var(--fg-1);
+}
+
+/* P0-6 / P2: Compact Radix Popover for Micro-Slab Overflow Actions */
+.micro-more-popover {
+  z-index: var(--z-popover);
+  min-width: 210px;
+  max-width: 280px;
+  padding: 6px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  color: var(--fg-1);
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.micro-more-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: var(--r-ctrl-sm);
+  border: 0;
+  background: transparent;
+  color: var(--fg-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  text-align: left;
+}
+
+.micro-more-item:hover:not(:disabled) {
+  background-color: var(--surface-3);
+}
+
+.micro-more-item.is-warn {
+  color: var(--warn);
+}
+
+/* M2: Hyper-Simplex 2..64 Outcomes 2-Column Cockpit, Sticky Ticket & Constellation */
+.hyper-event-page {
+  max-width: var(--max-event);
+  gap: 24px;
+}
+
+.hyper-top-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hyper-cockpit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+.hyper-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hyper-crumb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hyper-crumb-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hyper-crumb-sep {
+  color: var(--fg-3);
+  font-size: 13px;
+}
+
+.hyper-switcher-select {
+  height: 36px;
+  max-width: 280px;
+  padding: 0 30px 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hyper-crumb-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hyper-hero-band {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.hyper-hero-band .event-title-row {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.hyper-kicker-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hyper-leader-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 10px 16px;
+  border-radius: var(--r-well);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line-2);
+  min-width: 176px;
+}
+
+.hyper-leader-value-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.hyper-leader-pct {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--fg-1);
+}
+
+.hyper-leader-name {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 560;
+  color: var(--fg-2);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hyper-cockpit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.hyper-cockpit-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.hyper-stage-card {
+  gap: 18px;
+}
+
+.hyper-arena-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hyper-search-box {
+  flex: 1 1 220px;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.hyper-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hyper-constellation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.hyper-outcome-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-ctrl);
+  border: 1px solid var(--line-1);
+  background-color: var(--surface-well);
+  transition: border-color var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out);
+}
+
+.hyper-outcome-tile:hover {
+  border-color: var(--line-3);
+  background-color: var(--surface-1);
+}
+
+.hyper-outcome-tile.is-selected {
+  border-color: var(--fg-1);
+  background-color: var(--surface-2);
+}
+
+.hyper-outcome-tile.is-eliminated {
+  background-color: var(--surface-1);
+  border-style: dashed;
+  color: var(--fg-3);
+}
+
+.hyper-outcome-tile.is-eliminated .hyper-tile-label {
+  color: var(--fg-2);
+  text-decoration: line-through;
+}
+
+.hyper-tile-select {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hyper-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hyper-tile-id,
+.hyper-tile-id > .num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg-3);
+  opacity: 1;
+}
+
+.hyper-tile-prob {
+  font-size: 16px;
+  font-weight: 640;
+  color: var(--fg-1);
+}
+
+.hyper-tile-label {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 560;
+  color: var(--fg-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hyper-tile-quick-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-1);
+}
+
+.hyper-tile-side-btn {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--r-chip);
+  border: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-snap) var(--ease);
+}
+
+.hyper-tile-side-btn.is-yes {
+  background-color: var(--zenith-tint);
+  color: var(--zenith-ink, var(--zenith));
+}
+
+.hyper-tile-side-btn.is-yes:hover {
+  background-color: var(--zenith-tint-strong);
+}
+
+.hyper-tile-side-btn.is-no {
+  background-color: var(--nadir-tint);
+  color: var(--nadir-ink, var(--nadir));
+}
+
+.hyper-tile-side-btn.is-no:hover {
+  background-color: var(--nadir-tint-strong);
+}
+
+.hyper-ticket-rail {
+  top: calc(var(--nav-h) + 16px);
+}
+
+.hyper-ticket-outcome-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hyper-ticket-outcome-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.hyper-ticket-inline-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  padding: 2px 4px 2px 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.hyper-ticket-outcome-pct {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 560;
+  color: var(--fg-2);
+  flex-shrink: 0;
+}
+
+.hyper-roi-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-chip);
+  background-color: var(--zenith-tint);
+  color: var(--zenith-ink, var(--zenith));
+  font-size: 12px;
+  font-weight: 640;
+}
+
+.hyper-ticket-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 12px;
+  border-radius: var(--r-well);
+  background-color: var(--surface-well);
+  border: 1px solid var(--line-1);
+}
+
+.hyper-ticket-select-wrap > svg {
+  flex-shrink: 0;
+}
+
+.hyper-ticket-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+  padding-left: 0;
+}
+
+.hyper-slip-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hyper-slip-pill {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-chip);
+  border: 0;
+  background-color: var(--surface-2);
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.hyper-slip-pill.is-active {
+  background-color: var(--fg-1);
+  color: var(--surface-2);
+}
+
+.hyper-alt-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-1);
+}
+
+.hyper-alt-action-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.hyper-alt-action-btn:hover:not(:disabled) {
+  border-color: var(--fg-1);
+  color: var(--fg-1);
+}
+
+.hyper-pool-panel {
+  gap: 14px;
+}
+
+.hyper-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.hyper-pool-well {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-well);
+  background-color: var(--surface-well);
+}
+
+.hyper-pool-well-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hyper-pool-well-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
+.hyper-lp-inline-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hyper-lp-input {
+  width: 108px;
+  height: 34px;
+  background-color: var(--surface-2);
+}
+
+.hyper-pool-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-1);
+}
+
+.event-hyper-panel {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hyper-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hyper-event-select {
+  min-width: 220px;
+}
+
+.hyper-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.hyper-control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hyper-num-input {
+  width: 110px;
+}
+
+.hyper-quote-readout {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--fg-1);
+  padding: 10px 0;
+}
+
+.hyper-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.hyper-lp-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 1040px) {
+  .hyper-cockpit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hyper-ticket-rail {
+    position: static;
+    top: auto;
+  }
+
+  .hyper-leader-stat {
+    align-items: flex-start;
+  }
+}
+
+.predict-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ticket-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ticket-sheet-trigger {
+  width: 100%;
+}
+
+.ticket-desk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line-1);
+}
+
+.v7-spectral-seg.is-interactive {
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .dcr-outcome-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+  }
+
+  .ticket-range-select-box {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .hyper-search-box,
+  .hyper-event-select,
+  .hyper-num-input {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hyper-constellation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

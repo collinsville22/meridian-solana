@@ -1,0 +1,250 @@
+{
+    "programId":  "6MG9LpT68pfPiTFymK6jpk7qdjikvHesoYuCUh2TxtZG",
+    "rpcUrl":  "https://api.devnet.solana.com",
+    "deployedAtUtc":  "2026-11-30T12:43:48Z",
+    "soSha256":  "0898fd475e1f11aff77cb3ee14971b953537e1eabcdf373e71c618b3d3bb5bd7",
+    "soBytes":  912176,
+    "deploySignature":  "59fJXuE3ur7Zwet5iBEbdkAFFh86zxBdtb42odyNam9U63SVfRnnZoBfNuVM5swoex9jU9fErrby6xky16ePdQsM",
+    "solscanProgramUrl":  "https://solscan.io/account/6MG9LpT68pfPiTFymK6jpk7qdjikvHesoYuCUh2TxtZG?cluster=devnet",
+    "solscanTxUrl":  "https://solscan.io/tx/59fJXuE3ur7Zwet5iBEbdkAFFh86zxBdtb42odyNam9U63SVfRnnZoBfNuVM5swoex9jU9fErrby6xky16ePdQsM?cluster=devnet",
+    "lookupTableAddress":  "L8pH2bkU1wgJzxyk6CQADsL4figpyvKiBp7mXAwHpbL",
+    "solscanAltUrl":  "https://solscan.io/account/L8pH2bkU1wgJzxyk6CQADsL4figpyvKiBp7mXAwHpbL?cluster=devnet",
+    "bootstrapTxs":  [
+                         {
+                             "label":  "CreateAddressLookupTable",
+                             "signature":  "28eVVtfTv3AUx5L468QFLobi3PS3THAcKUr3zDfYvJ3sqQDxPkWR1afWvBSQwGAusDRhJqKZfPYdnRT5gPCpc5Pz",
+                             "solscanUrl":  "https://solscan.io/tx/28eVVtfTv3AUx5L468QFLobi3PS3THAcKUr3zDfYvJ3sqQDxPkWR1afWvBSQwGAusDRhJqKZfPYdnRT5gPCpc5Pz?cluster=devnet"
+                         },
+                         {
+                             "label":  "ExtendALT[0..19]",
+                             "signature":  "32mBNXWS8SiRnDcC4n3X22bim9KSv74d66avn1XJF7CvFEhCAPvzHF48EYp21p1UvdVvmqwitdfU9gGMqLeqLJN4",
+                             "solscanUrl":  "https://solscan.io/tx/32mBNXWS8SiRnDcC4n3X22bim9KSv74d66avn1XJF7CvFEhCAPvzHF48EYp21p1UvdVvmqwitdfU9gGMqLeqLJN4?cluster=devnet"
+                         },
+                         {
+                             "label":  "ExtendALT[20..34]",
+                             "signature":  "5j2kCawZL7uLaip6XiEffithEKQ9cCsxXWFcRyiVNWrLbDPrXxSZeRdPeXoSZw5meRzDEspQvym1mvDLHiH2PbRQ",
+                             "solscanUrl":  "https://solscan.io/tx/5j2kCawZL7uLaip6XiEffithEKQ9cCsxXWFcRyiVNWrLbDPrXxSZeRdPeXoSZw5meRzDEspQvym1mvDLHiH2PbRQ?cluster=devnet"
+                         },
+                         {
+                             "label":  "CreateTestUsdcMint (99CUeoqpo4w8ewfYrnWvm2b3jDrXLWatBqfomdEVidXc)",
+                             "signature":  "5aKXzqBUQPxLnGqoanYd718QAPKDdz7wNopSYewiGG8ARfHqmKo2Dkn4EAWNsLjucS6hXm8R5S6EDd7ynAUr4RRD",
+                             "solscanUrl":  "https://solscan.io/tx/5aKXzqBUQPxLnGqoanYd718QAPKDdz7wNopSYewiGG8ARfHqmKo2Dkn4EAWNsLjucS6hXm8R5S6EDd7ynAUr4RRD?cluster=devnet"
+                         },
+                         {
+                             "label":  "CreateTestJitoSolMint (FXKxLyPWnRwFik9HwJwXLuLkv1MkfE8imv1LoJ5XhAnZ)",
+                             "signature":  "3UMw1axQHfpdqhUaVyvnn6EYmXEBpVsGdFwoSnX5ztoygBPKiYoY2LzZYgCUE6m9AU4zYug9TmDGH518fG5MUSyM",
+                             "solscanUrl":  "https://solscan.io/tx/3UMw1axQHfpdqhUaVyvnn6EYmXEBpVsGdFwoSnX5ztoygBPKiYoY2LzZYgCUE6m9AU4zYug9TmDGH518fG5MUSyM?cluster=devnet"
+                         },
+                         {
+                             "label":  "CreateInsuranceVault (Aab6oVnCCznXrxcVWpBCb4Th4PnygEnZiwsbXZxk6Hur)",
+                             "signature":  "Bb7hrN9kHrfWaNrSyLWzJDtJzGr3oEKHE16491Gdu4fmUsp9dhZW8w8hARbwHJXL3HqcTBx4zsRWabvKL3rGAs6",
+                             "solscanUrl":  "https://solscan.io/tx/Bb7hrN9kHrfWaNrSyLWzJDtJzGr3oEKHE16491Gdu4fmUsp9dhZW8w8hARbwHJXL3HqcTBx4zsRWabvKL3rGAs6?cluster=devnet"
+                         },
+                         {
+                             "label":  "MintInitialDevnetUsdcAndJitoSol",
+                             "signature":  "3T7TQ6wDkQaByrX9JsqtKzQmH7kWtGhzt9Z3ZrLW35u5wwK7UfVSmjFCgGNGa25oRukH5JFZvF54wVCXPSKAqm28",
+                             "solscanUrl":  "https://solscan.io/tx/3T7TQ6wDkQaByrX9JsqtKzQmH7kWtGhzt9Z3ZrLW35u5wwK7UfVSmjFCgGNGa25oRukH5JFZvF54wVCXPSKAqm28?cluster=devnet"
+                         },
+                         {
+                             "label":  "FundSolVault (+0.0500 SOL)",
+                             "signature":  "TjbxqkkQgjsFsna3FGF82CgqbJiwmgkdRnwvTQqo8tadoDfCyJKMfwcjJL8cqNXDfFd2KBKDcTvYNButuUZtTP7",
+                             "solscanUrl":  "https://solscan.io/tx/TjbxqkkQgjsFsna3FGF82CgqbJiwmgkdRnwvTQqo8tadoDfCyJKMfwcjJL8cqNXDfFd2KBKDcTvYNButuUZtTP7?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x00 InitGlobalConfig (+Lazer/JitoRate/JitoSolVault)",
+                             "signature":  "2PoAqwETDpUUM85QL31dnRkXLSvohYgPpe7TPgrqLEZrEZuktaovsc79JV9QP6YFxkHyPNqVxtHtWSZ2N3tivBDj",
+                             "solscanUrl":  "https://solscan.io/tx/2PoAqwETDpUUM85QL31dnRkXLSvohYgPpe7TPgrqLEZrEZuktaovsc79JV9QP6YFxkHyPNqVxtHtWSZ2N3tivBDj?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x05 InitOrFundLiquidityVault (BackstopMlpVault $50k)",
+                             "signature":  "2Wq6DN2MzyvBQdPmZz3TXtveVXYHWsCmW5YWmXL9Cx846XXZgo1qMi1niC7TMxtiaGGhei2i2CBpfahspbG3jG98",
+                             "solscanUrl":  "https://solscan.io/tx/2Wq6DN2MzyvBQdPmZz3TXtveVXYHWsCmW5YWmXL9Cx846XXZgo1qMi1niC7TMxtiaGGhei2i2CBpfahspbG3jG98?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x05 InitOrFundLiquidityVault (JuniorTailVault $25k)",
+                             "signature":  "A7UFXf2rpYA8oRaKgRzRRagQ9J6MCc8de4JaZzrPGSnGYoPd8G3HmXoFSquUroz52P6GA3CHWyLmYAyFM8LeY6u",
+                             "solscanUrl":  "https://solscan.io/tx/A7UFXf2rpYA8oRaKgRzRRagQ9J6MCc8de4JaZzrPGSnGYoPd8G3HmXoFSquUroz52P6GA3CHWyLmYAyFM8LeY6u?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #1 (SOL-PERP) [13 steps]",
+                             "signature":  "2hLjfWrf2rbwhqSHY86LeqTGq8gEhzoMRoSnnNUyBKmK3AvobUNqDmLesxpkf1jk5BX9MftnWxhKCrqfxhmpK3qW",
+                             "solscanUrl":  "https://solscan.io/tx/2hLjfWrf2rbwhqSHY86LeqTGq8gEhzoMRoSnnNUyBKmK3AvobUNqDmLesxpkf1jk5BX9MftnWxhKCrqfxhmpK3qW?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #2 (BTC-PERP) [13 steps]",
+                             "signature":  "61tWvyWtZuCEVt5Tht7v78Psd7xofDc2fckQNNMHLDjQpgKoxCQgsx96zWbF7iU4Z1UetfFzPY3ivs2mQhHdZKbD",
+                             "solscanUrl":  "https://solscan.io/tx/61tWvyWtZuCEVt5Tht7v78Psd7xofDc2fckQNNMHLDjQpgKoxCQgsx96zWbF7iU4Z1UetfFzPY3ivs2mQhHdZKbD?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #3 (SOL-200-24H) [13 steps]",
+                             "signature":  "5P3KuRyNh3VHicpm9EJSkxXFBmbCsmCLn8eKCwJAUxM1CSpX2uGDpp4ivZzej1X9tTWz3kDwJ6x9omtaJzKf5aVG",
+                             "solscanUrl":  "https://solscan.io/tx/5P3KuRyNh3VHicpm9EJSkxXFBmbCsmCLn8eKCwJAUxM1CSpX2uGDpp4ivZzej1X9tTWz3kDwJ6x9omtaJzKf5aVG?cluster=devnet"
+                         },
+                         {
+                             "label":  "MintInitialDevnetUsdcAndJitoSol",
+                             "signature":  "5VRpXh65kfxnvF29nh9vjf7FKvjeqqFBPp2wV4TEZYeLGVqCrTRRb7x5vxCptf96nC9uZu1GQ4W5URpzhjoVNPjc",
+                             "solscanUrl":  "https://solscan.io/tx/5VRpXh65kfxnvF29nh9vjf7FKvjeqqFBPp2wV4TEZYeLGVqCrTRRb7x5vxCptf96nC9uZu1GQ4W5URpzhjoVNPjc?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #4 (FOMC-CUT25) [8 steps]",
+                             "signature":  "4ahDo67K7f64tZUcsjnu2UmGeWm7ZJUGQpYHSS4CT5FYrsxx8p4KRdfhMiucXuN65hCgSe8TS5ANYRNEB7NSkpGQ",
+                             "solscanUrl":  "https://solscan.io/tx/4ahDo67K7f64tZUcsjnu2UmGeWm7ZJUGQpYHSS4CT5FYrsxx8p4KRdfhMiucXuN65hCgSe8TS5ANYRNEB7NSkpGQ?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #5 (SOL-LT180) [13 steps]",
+                             "signature":  "3h3K72FdodeSd4nVbdNXr2fByhcMesFfDs3Cp5PRWrzELaARkLScFDKzELCQMMu8RhArM9FFkfc58qdWtBh2xGdU",
+                             "solscanUrl":  "https://solscan.io/tx/3h3K72FdodeSd4nVbdNXr2fByhcMesFfDs3Cp5PRWrzELaARkLScFDKzELCQMMu8RhArM9FFkfc58qdWtBh2xGdU?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #6 (SOL-180-210) [13 steps]",
+                             "signature":  "5NSTHW3t32UQQj4UjXfDV77WNUBjkCtb5XHxoBByFJnqfVdyjnCBc63b45s1JRuqLCAD9wfVqtMyQ3SZPJK7Q5cK",
+                             "solscanUrl":  "https://solscan.io/tx/5NSTHW3t32UQQj4UjXfDV77WNUBjkCtb5XHxoBByFJnqfVdyjnCBc63b45s1JRuqLCAD9wfVqtMyQ3SZPJK7Q5cK?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #7 (SOL-GE210) [13 steps]",
+                             "signature":  "2kTYLH9xjhzgwb2XC14uTh8Rs9haZuYofYEc9XwU8DYeBwc7ZXf5Hb2msjXsUQvHHYgqfxzMD1s3H6sQqLKnH3Qs",
+                             "solscanUrl":  "https://solscan.io/tx/2kTYLH9xjhzgwb2XC14uTh8Rs9haZuYofYEc9XwU8DYeBwc7ZXf5Hb2msjXsUQvHHYgqfxzMD1s3H6sQqLKnH3Qs?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #8 (SOL-FUND-SWAP) [13 steps]",
+                             "signature":  "4tBxC2jtb7HG44cRsrMqrHZtVRXZHqRbAyuQm6h1ZvD3XW1iiat6ZbGncNu1aRbQgoDbrU29MAAcjgBmaKCrUkkR",
+                             "solscanUrl":  "https://solscan.io/tx/4tBxC2jtb7HG44cRsrMqrHZtVRXZHqRbAyuQm6h1ZvD3XW1iiat6ZbGncNu1aRbQgoDbrU29MAAcjgBmaKCrUkkR?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #9 (SOL/ETHÃ—1000) [13 steps]",
+                             "signature":  "41YmEvsDasFW91tewiKREfLJPPiExjhTPVk8vg9kqgKyfxMCJvvrsUzGiofuDzQ1RQ3mM2Dt8SgYHS9saEDuvwf9",
+                             "solscanUrl":  "https://solscan.io/tx/41YmEvsDasFW91tewiKREfLJPPiExjhTPVk8vg9kqgKyfxMCJvvrsUzGiofuDzQ1RQ3mM2Dt8SgYHS9saEDuvwf9?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #10 (SOLÃ—P(FOMC)) [13 steps]",
+                             "signature":  "3WR1LaT3AmRQwo4yh7ZmnBmwaiQKSp369eKxc7QDWRAY2bXUkYFMQNAqshUTqQ9YPq5htwcFdvUpjokCn3cqaiFJ",
+                             "solscanUrl":  "https://solscan.io/tx/3WR1LaT3AmRQwo4yh7ZmnBmwaiQKSp369eKxc7QDWRAY2bXUkYFMQNAqshUTqQ9YPq5htwcFdvUpjokCn3cqaiFJ?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x42 DepositPayerMargin ($2,000 USDC for Micro-Slab bond)",
+                             "signature":  "niAMNWH9a84fx2MFYgRuVDLZ4tGRZ6SeRh6yopjDxyxNM8nJxLAGtyRcGvkwM3EXPG4sFm4PyMkyxxwMGDT4Ebf",
+                             "solscanUrl":  "https://solscan.io/tx/niAMNWH9a84fx2MFYgRuVDLZ4tGRZ6SeRh6yopjDxyxNM8nJxLAGtyRcGvkwM3EXPG4sFm4PyMkyxxwMGDT4Ebf?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x01 InitMarket #32769 (MEME-PERP) [13 steps]",
+                             "signature":  "3ErQTgoQ72pckvcQ2zGLWPCsnxSK9yuyNfRnQHXoYLB6sXiBAB3Z4fW9xTpkCD5E98vofXY9K6w6Xr6VtEzg3XS2",
+                             "solscanUrl":  "https://solscan.io/tx/3ErQTgoQ72pckvcQ2zGLWPCsnxSK9yuyNfRnQHXoYLB6sXiBAB3Z4fW9xTpkCD5E98vofXY9K6w6Xr6VtEzg3XS2?cluster=devnet"
+                         },
+                         {
+                             "label":  "ExtendALT[0..19]",
+                             "signature":  "3kjvUVSaNMHsxf5D3K8HCy9ZAjcn4Ga3sM1WyuGXeyddRyJ5ZCHPKVKtodUoTvCYHapqaQFjQLFnUeMypxC3iKbf",
+                             "solscanUrl":  "https://solscan.io/tx/3kjvUVSaNMHsxf5D3K8HCy9ZAjcn4Ga3sM1WyuGXeyddRyJ5ZCHPKVKtodUoTvCYHapqaQFjQLFnUeMypxC3iKbf?cluster=devnet"
+                         },
+                         {
+                             "label":  "ExtendALT[20..26]",
+                             "signature":  "2RK5Z3tpPCkpgSw8wjiHiYb3DbtxLRXdYXyfL7mfHfZ3tMVCQajeSwGmEbGpgX9Mo5yjmLQFcxRaoiU6bmvFgidB",
+                             "solscanUrl":  "https://solscan.io/tx/2RK5Z3tpPCkpgSw8wjiHiYb3DbtxLRXdYXyfL7mfHfZ3tMVCQajeSwGmEbGpgX9Mo5yjmLQFcxRaoiU6bmvFgidB?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x02 SyncPythLazerAndJito (Batch 1: #1,#2,#3,#4,#8,#9)",
+                             "signature":  "2ibPUWhH7pL1AScb3DE6tBv6uX12t8KXN4DmAU2MPMBDbVGKBSH8aGKGVUEUiJjaP8zeAFSoVQexmpnbSHAej94t",
+                             "solscanUrl":  "https://solscan.io/tx/2ibPUWhH7pL1AScb3DE6tBv6uX12t8KXN4DmAU2MPMBDbVGKBSH8aGKGVUEUiJjaP8zeAFSoVQexmpnbSHAej94t?cluster=devnet"
+                         },
+                         {
+                             "label":  "0x02 SyncPythLazerAndJito (Batch 2: #5,#6,#7,#10,#32769)",
+                             "signature":  "ekd36uVHUj1WTrjE7fug8p1FvvDs9usMGPzqJ1ZGYbTWLr3rmKaqRg8aG3Jccf4sTJHmM7mLvLdoDxqNioTjZNT",
+                             "solscanUrl":  "https://solscan.io/tx/ekd36uVHUj1WTrjE7fug8p1FvvDs9usMGPzqJ1ZGYbTWLr3rmKaqRg8aG3Jccf4sTJHmM7mLvLdoDxqNioTjZNT?cluster=devnet"
+                         }
+                     ],
+    "markets":  [
+                    {
+                        "marketId":  1,
+                        "symbol":  "SOL-PERP",
+                        "marketPda":  "3c8cG2nnCceEEXHWRRQ4Lpd6desDozDJKMY8JEGFz123",
+                        "slabPda":  "4JpeXDodooUef8B7gH2EEpXpJyGzT3aMZ7afP9qyWDsU",
+                        "vaultPda":  "DtnohRzzXZBFrevrYbBKpU1VY3aSrEsowyiqEWYcFox",
+                        "solscanMarketUrl":  "https://solscan.io/account/3c8cG2nnCceEEXHWRRQ4Lpd6desDozDJKMY8JEGFz123?cluster=devnet"
+                    },
+                    {
+                        "marketId":  2,
+                        "symbol":  "BTC-PERP",
+                        "marketPda":  "Cny8cBzffB7NDwiXJ9463ywuuXS96HCk5mrGdR43CfZh",
+                        "slabPda":  "6geML88XZ6DNRt53RRyhCChNyxvVoMjm2FL8vhfQU7BQ",
+                        "vaultPda":  "ABBmrQDTvtekGCb8FwhRpQs3ZmEKyzABxYfC9UQi4tFz",
+                        "solscanMarketUrl":  "https://solscan.io/account/Cny8cBzffB7NDwiXJ9463ywuuXS96HCk5mrGdR43CfZh?cluster=devnet"
+                    },
+                    {
+                        "marketId":  3,
+                        "symbol":  "SOL-200-24H",
+                        "marketPda":  "5F2hL7ogGAxbmEUvfn47iSb5dr3MSkw1c3XcmmTWE3Pg",
+                        "slabPda":  "2pPvSxam7f9jJxsKaEWWGaU1cD1nqmc2hqbjcTdYUAzG",
+                        "vaultPda":  "3RLqaZwih1EbM4N18wZkqWstKKrjXakTd5rzjSXTiyH2",
+                        "solscanMarketUrl":  "https://solscan.io/account/5F2hL7ogGAxbmEUvfn47iSb5dr3MSkw1c3XcmmTWE3Pg?cluster=devnet"
+                    },
+                    {
+                        "marketId":  4,
+                        "symbol":  "FOMC-CUT25",
+                        "marketPda":  "7M2K7Sb9QU2Ht6EXE7yRjkifkQHvd6sZZPBVrfctSMT3",
+                        "slabPda":  "4XtcPVRDpWHdGFLZptx1VhejKNqYx5uUcPmHyX6dgCrF",
+                        "vaultPda":  "9fjMQMJnLjND1bogcEtNXHCWtbi5KCBLS5JBSkCvPeZ4",
+                        "solscanMarketUrl":  "https://solscan.io/account/7M2K7Sb9QU2Ht6EXE7yRjkifkQHvd6sZZPBVrfctSMT3?cluster=devnet"
+                    },
+                    {
+                        "marketId":  5,
+                        "symbol":  "SOL-LT180",
+                        "marketPda":  "GKMmh1Dcm7qZQ1ooGgDTK6AKbBMN3gJwVm61Es9yTU1V",
+                        "slabPda":  "DmagEJNKfNwCAQjwak39fXCbiMaz4RC8iUE7zz44Gkd4",
+                        "vaultPda":  "3sUgWTe1PywEThrUeugkjEQE2T1GydaSGzm79yugomKa",
+                        "solscanMarketUrl":  "https://solscan.io/account/GKMmh1Dcm7qZQ1ooGgDTK6AKbBMN3gJwVm61Es9yTU1V?cluster=devnet"
+                    },
+                    {
+                        "marketId":  6,
+                        "symbol":  "SOL-180-210",
+                        "marketPda":  "CxtACbrLcEGCDoDYHzHXobdDfwSNVSzbUFG3Ww2zETjZ",
+                        "slabPda":  "2Xgb8MECuydmpniogiwp7ct8hduHYs9T6gBEFz3rjt1W",
+                        "vaultPda":  "5z17z63UykQtT8ZymZ6CYsitZycktfVnhhchbt2C44SA",
+                        "solscanMarketUrl":  "https://solscan.io/account/CxtACbrLcEGCDoDYHzHXobdDfwSNVSzbUFG3Ww2zETjZ?cluster=devnet"
+                    },
+                    {
+                        "marketId":  7,
+                        "symbol":  "SOL-GE210",
+                        "marketPda":  "D2mFqDm2TPxdBeDand8kjyzBcWQJEoDRJcBWKFZazGmy",
+                        "slabPda":  "EjEjVj8Zxw3JJwCnAzqb4scwD2d5UCjM5DRUxHjZ2uwb",
+                        "vaultPda":  "F5P7sX6ahuqrGmfiT79Tkc4HVhY3PoyfVdp1iikpExPE",
+                        "solscanMarketUrl":  "https://solscan.io/account/D2mFqDm2TPxdBeDand8kjyzBcWQJEoDRJcBWKFZazGmy?cluster=devnet"
+                    },
+                    {
+                        "marketId":  8,
+                        "symbol":  "SOL-FUND-SWAP",
+                        "marketPda":  "jc6gJXQrEsqyW3XMjvnA2UbSca4oeTrRbUiwajmhJvo",
+                        "slabPda":  "Ftk1y5gARri8JEhT7zoYsfAqtDc4oYsmhcqZN5zMG7sC",
+                        "vaultPda":  "4bsoNgsmjfjboYxFhcEbKdSQkvaaCT2kTzgrtBQg7bSS",
+                        "solscanMarketUrl":  "https://solscan.io/account/jc6gJXQrEsqyW3XMjvnA2UbSca4oeTrRbUiwajmhJvo?cluster=devnet"
+                    },
+                    {
+                        "marketId":  9,
+                        "symbol":  "SOL/ETHÃ—1000",
+                        "marketPda":  "Gz1iHAiCRbERV1su3FFFoww9gSoaWiAMFdL9tExPrug7",
+                        "slabPda":  "5HYM4QA84HDnwdw9F5sczQTwzT6gHKVT3hNZjAGFpsuB",
+                        "vaultPda":  "DGeqm1QTz9icbetjxnFWxXHNBweLijQ5agBnKK6dFQ5k",
+                        "solscanMarketUrl":  "https://solscan.io/account/Gz1iHAiCRbERV1su3FFFoww9gSoaWiAMFdL9tExPrug7?cluster=devnet"
+                    },
+                    {
+                        "marketId":  10,
+                        "symbol":  "SOLÃ—P(FOMC)",
+                        "marketPda":  "5Qgk2xPKgWwjmSuQsKfkh2YqXYirM5grSuKSXD3i34ZH",
+                        "slabPda":  "BNHnU3VdGCvaG8KmBERjMtuWebZDwaH8BLCfQjC7aZcm",
+                        "vaultPda":  "FtELhEzXukeKc348hVw3kJ4Dbyez4UYnSM4nAcwQSBZ7",
+                        "solscanMarketUrl":  "https://solscan.io/account/5Qgk2xPKgWwjmSuQsKfkh2YqXYirM5grSuKSXD3i34ZH?cluster=devnet"
+                    },
+                    {
+                        "marketId":  32769,
+                        "symbol":  "MEME-PERP",
+                        "marketPda":  "5DgfLj1mnPmxebPxrTXdY41NLVEaM2Ri12phak3E78SY",
+                        "slabPda":  "85KfJEz67hjzqQZ837ptuFNpGQNXxQri2iGqnq7s7SYH",
+                        "vaultPda":  "uf3UGbH7dXrYPXNR54tJzw983ETEFQGHCyncLxC6Jw2",
+                        "solscanMarketUrl":  "https://solscan.io/account/5DgfLj1mnPmxebPxrTXdY41NLVEaM2Ri12phak3E78SY?cluster=devnet"
+                    }
+                ],
+    "structuredProgramId":  "6GDnutEu4XdPEkxkMtbCcCqzs8mNQ27iDWXkJk8uasSq",
+    "structuredSoSha256":  "658acc279e552c04794a2ca733337daaddba58ea206e059592014a750fc88fb3",
+    "structuredSoBytes":  263960,
+    "structuredDeploySignature":  "4XUqNcw5kZYVMP46WEEo21n3DLCf6Fkg5n2PjxP7EfK7PYnq6RUfCEbr8RCSbrPnX3fSnSwBXzMv92BzQqJLyE1b",
+    "solscanStructuredProgramUrl":  "https://solscan.io/account/6GDnutEu4XdPEkxkMtbCcCqzs8mNQ27iDWXkJk8uasSq?cluster=devnet",
+    "solscanStructuredTxUrl":  "https://solscan.io/tx/4XUqNcw5kZYVMP46WEEo21n3DLCf6Fkg5n2PjxP7EfK7PYnq6RUfCEbr8RCSbrPnX3fSnSwBXzMv92BzQqJLyE1b?cluster=devnet"
+}

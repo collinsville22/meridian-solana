@@ -1,0 +1,44 @@
+name: MERIDIAN CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  typescript-and-terminal:
+    name: SDK Typecheck, Tests & Terminal Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install workspace dependencies
+        run: bun install
+
+      - name: Typecheck & test SDK
+        run: |
+          bun run typecheck:sdk
+          bun run test:sdk
+
+      - name: Build production terminal bundle
+        run: bun run --cwd apps/terminal build
+
+  rust-svm-check:
+    name: Rust Zero-Float Kernel Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check native SVM bridge cdylib
+        run: cargo check --manifest-path services/indexer-api/svm-bridge/Cargo.toml

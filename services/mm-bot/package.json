@@ -1,0 +1,29 @@
+{
+  "name": "@meridian/mm-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./quoter": "./src/quoter.ts",
+    "./bot": "./src/bot.ts",
+    "./mlp-as-quoter": "./src/mlp_as_quoter.ts",
+    "./rfq-quoter": "./src/rfq_quoter.ts",
+    "./keeper-crank": "./src/keeper_crank.ts"
+  },
+  "scripts": {
+    "start": "bun --smol run src/index.ts",
+    "standalone": "bun --smol run src/index.ts --standalone",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@meridian/sdk": "workspace:*",
+    "@solana/web3.js": "^1.98.2"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "typescript": "5.9.3"
+  }
+}

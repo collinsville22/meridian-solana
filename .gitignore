@@ -1,0 +1,38 @@
+# Dependencies & JS/TS Build Artifacts
+node_modules/
+dist/
+.vite/
+
+# Rust / Cargo & SBF Compiled Artifacts
+target/
+.cargo-meridian-target/
+*.so
+*.dll
+*.pdb
+*.lib
+*.exe
+*.dylib
+*.rlib
+
+# Secrets, Keypairs & Environment Files (NEVER commit private keys!)
+*keypair*.json
+id.json
+.env
+.env.local
+.env.*.local
+
+# Logs & OS Metadata
+*.log
+.DS_Store
+Thumbs.db
+
+# Local uploaded/imported market media & runtime community store
+data/market-media/
+deployments/community-markets.json
+.vercel/
+
+# Public Devnet deployment manifest (public addresses & Solscan URLs ONLY — zero private keys)
+!deployments/
+!deployments/devnet.json
+
+.vercel

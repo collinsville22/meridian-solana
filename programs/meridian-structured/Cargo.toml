@@ -1,0 +1,24 @@
+[package]
+name = "meridian-structured"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Minimal Pinocchio zero-copy SBF cdylib entrypoint wrapper for MERIDIAN Structured Notes & Fair-Genesis"
+
+[lib]
+name = "meridian_structured"
+crate-type = ["cdylib"]
+
+[dependencies]
+meridian-structured-svm.workspace = true
+pinocchio = { version = "0.8.4", default-features = false }
+
+[features]
+default = []
+bpf-entrypoint = ["meridian-structured-svm/bpf-entrypoint"]
+mainnet-strict = ["meridian-structured-svm/mainnet-strict"]
+devnet-ids = ["meridian-structured-svm/devnet-ids"]
+no-entrypoint = ["meridian-structured-svm/no-entrypoint"]
+
+[lints]
+workspace = true

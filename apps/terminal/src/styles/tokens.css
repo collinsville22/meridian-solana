@@ -1,0 +1,421 @@
+/* MERIDIAN v2 — Tactile Obsidian (default) & Gallery Stone Design Tokens
+ * Single authoritative source of hex color values for DOM, SVG, and Canvases.
+ */
+
+:root,
+[data-time="midnight"] {
+  color-scheme: dark;
+
+  /* Tactile Obsidian Material Ladder */
+  --surface-0: #111214;
+  --surface-1: #18191D;
+  --surface-2: #202228;
+  --surface-well: #141519;
+  --surface-3: #282B33;
+  --surface-4: #353842;
+
+  /* Hairlines */
+  --line-1: #26282F;
+  --line-2: #353842;
+  --line-3: #464A57;
+  --line-dash: #353842;
+  --line-card: rgba(244, 245, 247, 0.08);
+  --spec: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Ink Hierarchy */
+  --fg-1: #F4F5F7;
+  --fg-2: #A4A7B3;
+  --fg-3: #9095A6;
+
+  /* Core Signals & AA Text Variants */
+  --noon: #FF4522;
+  --noon-ink: #FF6B4E;
+  --noon-focus: #FF4522;
+  --on-noon: #FFFFFF;
+  --on-noon-cta: #121316;
+  --on-fill: #072017;
+  --zenith: #2EE59D;
+  --zenith-ink: #2EE59D;
+  --nadir: #FF5C7C;
+  --nadir-ink: #FF5C7C;
+  --warn: #FFB636;
+  --warn-ink: #FFB636;
+
+  /* 5 Pillar Tactile Sheet & Pill Tokens */
+  --pillar-structured: #FFE84A;
+  --pillar-structured-ink: #121316;
+  --pillar-launch: #7CF2FF;
+  --pillar-launch-ink: #091A1F;
+  --pillar-perps: #4D6BFF;
+  --pillar-perps-ink: #FFFFFF;
+  --pillar-predict: #E6B8F2;
+  --pillar-predict-ink: #1E1024;
+  --pillar-earn: #3CE3A4;
+  --pillar-earn-ink: #072017;
+
+  /* Multi-Outcome Constellation Palette (1..8 + OKLCH step for 9..64) */
+  --o1: #6FA0FF;
+  --o2: #FFE84A;
+  --o3: #7CF2FF;
+  --o4: #E6B8F2;
+  --o5: #3CE3A4;
+  --o6: #FF5C7C;
+  --o7: #FFB636;
+  --o8: #8FA8FF;
+  --o-lightness: 0.74;
+  --o-chroma: 0.14;
+
+  /* Calibrated Tints */
+  --zenith-tint: color-mix(in oklab, var(--zenith) 14%, var(--surface-1));
+  --zenith-tint-strong: color-mix(in oklab, var(--zenith) 22%, var(--surface-1));
+  --nadir-tint: color-mix(in oklab, var(--nadir) 14%, var(--surface-1));
+  --nadir-tint-strong: color-mix(in oklab, var(--nadir) 22%, var(--surface-1));
+  --noon-tint: color-mix(in oklab, var(--noon) 14%, var(--surface-1));
+  --warn-tint: color-mix(in oklab, var(--warn) 14%, var(--surface-1));
+  --o1-tint: color-mix(in oklab, var(--o1) 14%, var(--surface-1));
+
+  /* Flat Hairline Elevation & Calm Dim */
+  --scrim: rgba(7, 8, 10, 0.72);
+  --elev-card: none;
+  --elev-card-hover: none;
+  --elev-ticket: none;
+  --elev-cta: none;
+  --elev-input: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  --elev-panel: 0 0 0 1px var(--line-1);
+  --elev-raised: 0 0 0 1px var(--line-2), 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  --elev-control: none;
+  --elev-well: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-popover: 0 0 0 1px var(--line-2), 0 12px 28px -8px rgba(0, 0, 0, 0.52);
+  --shadow-sheet: 0 -8px 40px -12px rgba(0, 0, 0, 0.56);
+  --ambient-noon: none;
+  --ambient: none;
+  --cta-sheen: none;
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 2px var(--surface-0), 0 0 0 4px var(--noon-focus);
+  --focus-ring-raised: 0 0 0 2px var(--surface-2), 0 0 0 4px var(--noon-focus);
+  --input-focus: 0 0 0 3px color-mix(in oklab, var(--noon-focus) 20%, transparent);
+
+  /* Typography: 2 Font Families Max (InterVariable + JetBrains Mono Variable) */
+  --font-sans: InterVariable, "Meridian Math", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Meridian Math", ui-monospace, monospace;
+  --font-serif: InterVariable, "Meridian Math", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Type Scale (DESIGN.md §3 — identical across Obsidian & Stone) */
+  --t-display: 650 40px/1.05 var(--font-sans);
+  --t-display-xl: 650 40px/1.05 var(--font-sans);
+  --t-question-l: 600 32px/1.15 var(--font-sans);
+  --t-odds-xl: 650 56px/1 var(--font-sans);
+  --t-odds-l: 650 48px/1 var(--font-sans);
+  --t-stat: 600 32px/1.15 var(--font-sans);
+  --t-section: 600 22px/1.25 var(--font-sans);
+  --t-card-title: 600 17px/1.35 var(--font-sans);
+  --t-odds-card: 650 28px/1.1 var(--font-sans);
+  --t-lede: 450 16px/1.5 var(--font-sans);
+  --t-hero: 650 36px/1.1 var(--font-sans);
+  --t-odds: 650 48px/1 var(--font-sans);
+  --t-title: 600 15px/1.4 var(--font-sans);
+  --t-body: 450 15px/1.5 var(--font-sans);
+  --t-label: 500 13px/1.4 var(--font-sans);
+  --t-data: 500 13px/1.4 var(--font-sans);
+  --t-meta: 500 13px/1.4 var(--font-sans);
+  --t-caps: 600 13px/1.3 var(--font-sans);
+  --t-hash: 450 12px/1.4 var(--font-mono);
+
+  /* Spacing & Layout */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 36px;
+  --sp-12: 56px;
+
+  --h-xs: 28px;
+  --h-sm: 36px;
+  --h-tab: 44px;
+  --h-md: 44px;
+  --h-lg: 44px;
+  --h-cta: 48px;
+
+  /* Radii (DESIGN.md §4) */
+  --r-pill: 999px;
+  --r-ctrl: 10px;
+  --r-card: 16px;
+  --r-sheet: 24px;
+  --r-rail: 28px;
+  --r-panel: var(--r-card);
+  --r-well: var(--r-ctrl);
+  --r-ctrl-sm: 8px;
+  --r-tab: 8px;
+  --r-cad-tag: 6px;
+  --r-chip: var(--r-pill);
+  --r-bar: 4px;
+
+  --nav-h: 56px;
+  --footer-h: 52px;
+  --mobile-nav-h: 60px;
+  --gutter: 24px;
+  --gutter-perps: 16px;
+  --card-pad: 24px;
+  --section-gap: 48px;
+  --max-predict: min(90vw, 1680px);
+  --max-event: min(90vw, 1600px);
+  --max-portfolio: min(90vw, 1600px);
+  --max-earn: min(90vw, 1520px);
+  --max-prose: 65ch;
+  --max-perps: min(94vw, 1780px);
+  --book-w: 280px;
+  --ticket-w: 344px;
+  --event-ticket-w: 360px;
+  --row-book: 24px;
+  --row-dock: 48px;
+  --row-list: 56px;
+  --ctl-sm: 36px;
+  --ctl: 44px;
+  --ctl-md: 44px;
+  --ctl-lg: 44px;
+  --cta: 48px;
+
+  /* Z-Index */
+  --z-base: 1;
+  --z-sticky: 10;
+  --z-header: 30;
+  --z-rail: 40;
+  --z-popover: 50;
+  --z-drawer: 60;
+  --z-palette: 70;
+  --z-sheet: 80;
+  --z-toast: 90;
+
+  /* Motion (Emil Kowalski + Apple Fluid Physics) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease: var(--ease-out);
+  --ease-press: var(--ease-out);
+  --spring-tab-fallback: var(--ease-out);
+  --spring-tab: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
+    1.017, 1.041 20.5%, 1.031 24.4%, 1.003 33.4%, 0.996 40.4%, 1
+  );
+  --dur-press: 120ms;
+  --dur-ui-fast: 180ms;
+  --dur-morph: 240ms;
+  --dur-sheet: 320ms;
+  --dur-fast: 100ms;
+  --dur-snap: var(--dur-press);
+  --dur-hover: var(--dur-press);
+  --dur-in: var(--dur-ui-fast);
+  --dur-out: var(--dur-press);
+  --dur-horizon: var(--dur-morph);
+  --dur-lune: var(--dur-sheet);
+  --dur-bar: var(--dur-morph);
+  --dur-flash: 400ms;
+
+  /* Legacy Canvas/Component Aliases */
+  --bg-0: var(--surface-0);
+  --bg-1: var(--surface-1);
+  --bg-2: var(--surface-2);
+  --bg-3: var(--surface-3);
+  --bg-4: var(--surface-4);
+  --bg-5: var(--line-2);
+  --ink-1: var(--fg-1);
+  --ink-2: var(--fg-2);
+  --ink-3: var(--fg-3);
+  --ink-4: var(--fg-3);
+  --yes: var(--zenith-ink);
+  --no: var(--nadir-ink);
+  --gold: var(--noon-ink);
+  --ice: var(--o1);
+  --ice-2: var(--o3);
+  --yes-fill: var(--zenith);
+  --no-fill: var(--nadir);
+  --gold-fill: var(--noon);
+  --yes-t10: color-mix(in oklab, var(--zenith) 10%, var(--surface-1));
+  --yes-t16: var(--zenith-tint);
+  --yes-t24: color-mix(in oklab, var(--zenith) 22%, var(--surface-1));
+  --yes-t32: color-mix(in oklab, var(--zenith) 30%, var(--surface-1));
+  --no-t10: color-mix(in oklab, var(--nadir) 10%, var(--surface-1));
+  --no-t16: var(--nadir-tint);
+  --no-t24: color-mix(in oklab, var(--nadir) 22%, var(--surface-1));
+  --no-t32: color-mix(in oklab, var(--nadir) 30%, var(--surface-1));
+  --gold-t10: color-mix(in oklab, var(--noon) 10%, var(--surface-1));
+  --gold-t16: var(--noon-tint);
+  --gold-t24: color-mix(in oklab, var(--noon) 22%, var(--surface-1));
+  --gold-t32: color-mix(in oklab, var(--noon) 30%, var(--surface-1));
+  --ice-t10: color-mix(in oklab, var(--o1) 10%, var(--surface-1));
+  --ice-t16: var(--o1-tint);
+  --ice-t24: color-mix(in oklab, var(--o1) 22%, var(--surface-1));
+  --ice-t32: color-mix(in oklab, var(--o1) 30%, var(--surface-1));
+  --outcome-1: var(--o1);
+  --outcome-2: var(--o2);
+  --outcome-3: var(--o3);
+  --outcome-4: var(--o4);
+  --outcome-5: var(--o5);
+  --outcome-6: var(--o6);
+  --outcome-7: var(--o7);
+  --outcome-8: var(--o8);
+  --rule: var(--line-1);
+  --rule-strong: var(--line-2);
+  --up: var(--zenith-ink);
+  --down: var(--nadir-ink);
+  --signal: var(--noon);
+  --up-tint: var(--zenith-tint);
+  --down-tint: var(--nadir-tint);
+  --signal-tint: var(--noon-tint);
+  --up-ink: var(--on-fill);
+  --down-ink: var(--on-fill);
+  --signal-ink: var(--on-noon);
+  --fs-meta: 13px;
+  --fs-data: 13px;
+  --fs-ui: 15px;
+  --fs-title: 17px;
+  --fs-hero: 36px;
+  --radius-panel: var(--r-card);
+  --radius-ctrl: var(--r-ctrl);
+  --hairline: 1px;
+  --header-h: var(--nav-h);
+  --strip-h: 0px;
+  --hero-h: 64px;
+  --panel-head: 44px;
+  --toolbar-h: 44px;
+  --stress-h: 44px;
+  --row-table: var(--row-dock);
+  --rail-w: 240px;
+  --dock-h: 240px;
+  --ladder-w: var(--book-w);
+  --composer-w: var(--ticket-w);
+}
+
+/* Gallery Stone Light Mode */
+[data-time="noon"] {
+  color-scheme: light;
+
+  --surface-0: #F5F6F4;
+  --surface-1: #FFFFFF;
+  --surface-2: #ECEEE9;
+  --surface-well: #EFEFE9;
+  --surface-3: #E6E8E2;
+  --surface-4: #D8DBD4;
+
+  --line-1: #E1E3DE;
+  --line-2: #C7CAC3;
+  --line-3: #AEB2AA;
+  --line-dash: #C7CAC3;
+  --line-card: rgba(18, 19, 22, 0.08);
+  --spec: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  --fg-1: #121316;
+  --fg-2: #4D5059;
+  --fg-3: #575B66;
+
+  --noon: #FF4522;
+  --noon-ink: #C82E10;
+  --noon-focus: #C82E10;
+  --on-noon: #FFFFFF;
+  --on-fill: #072017;
+  --zenith: #2EE59D;
+  --zenith-ink: #066E4C;
+  --nadir: #FF5C7C;
+  --nadir-ink: #B41E3E;
+  --warn: #FFB636;
+  --warn-ink: #8A5800;
+
+  --o1: #2F5BD3;
+  --o2: #7A5C00;
+  --o3: #05678E;
+  --o4: #6B3FA0;
+  --o5: #067A4F;
+  --o6: #B82348;
+  --o7: #8E4D12;
+  --o8: #3B5B8C;
+  --o-lightness: 0.48;
+  --o-chroma: 0.14;
+
+  --zenith-tint: color-mix(in oklab, var(--zenith) 14%, var(--surface-1));
+  --zenith-tint-strong: color-mix(in oklab, var(--zenith) 22%, var(--surface-1));
+  --nadir-tint: color-mix(in oklab, var(--nadir) 10%, var(--surface-1));
+  --nadir-tint-strong: color-mix(in oklab, var(--nadir) 16%, var(--surface-1));
+  --noon-tint: color-mix(in oklab, var(--noon) 9%, var(--surface-1));
+  --warn-tint: color-mix(in oklab, var(--warn) 12%, var(--surface-1));
+  --o1-tint: color-mix(in oklab, var(--o1) 10%, var(--surface-1));
+
+  --scrim: rgba(18, 19, 22, 0.46);
+  --elev-input: inset 0 1px 2px rgba(18, 19, 22, 0.05);
+  --elev-raised: 0 0 0 1px var(--line-2), 0 8px 24px -6px rgba(18, 19, 22, 0.12);
+  --elev-well: inset 0 1px 2px rgba(18, 19, 22, 0.06);
+  --shadow-popover: 0 0 0 1px var(--line-2), 0 10px 26px -6px rgba(18, 19, 22, 0.14);
+  --shadow-sheet: 0 -8px 32px -10px rgba(18, 19, 22, 0.18);
+}
+
+/* Signal Override: Classic (Emerald / Rose) */
+[data-signals="classic"] {
+  --zenith: #2EE59D;
+  --zenith-ink: #2EE59D;
+  --nadir: #FF5C8A;
+  --nadir-ink: #FF5C8A;
+}
+
+[data-time="noon"][data-signals="classic"] {
+  --zenith: #2EE59D;
+  --zenith-ink: #067A4F;
+  --nadir: #FF5C8A;
+  --nadir-ink: #B82348;
+}
+
+/* Signal Override: CVD (Blue / Amber) */
+[data-cvd="true"] {
+  --zenith: #5AB4FF;
+  --zenith-ink: #5AB4FF;
+  --nadir: #F2B23A;
+  --nadir-ink: #F2B23A;
+}
+
+[data-time="noon"][data-cvd="true"] {
+  --zenith: #1B5EC9;
+  --zenith-ink: #1B5EC9;
+  --nadir: #8F4F00;
+  --nadir-ink: #8F4F00;
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --card-pad: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 16px;
+    --section-gap: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-press: 0ms;
+    --dur-ui-fast: 0ms;
+    --dur-morph: 0ms;
+    --dur-sheet: 0ms;
+    --dur-snap: 0ms;
+    --dur-hover: 0ms;
+    --dur-in: 0ms;
+    --dur-out: 0ms;
+    --dur-horizon: 0ms;
+    --dur-lune: 0ms;
+    --dur-bar: 0ms;
+    --dur-flash: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

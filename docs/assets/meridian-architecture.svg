@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#141413"/>
+    </marker>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E54816"/>
+    </marker>
+    <marker id="arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0E8A56"/>
+    </marker>
+    <marker id="arr-blu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E56D9"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Archival Paper Canvas -->
+  <rect width="1280" height="560" rx="20" fill="#F6F3EC" stroke="#DED9CE" stroke-width="2"/>
+
+  <!-- Header -->
+  <circle cx="42" cy="36" r="5" fill="#E54816"/>
+  <text x="56" y="41" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#6B675E">ONE UNIFIED SOLANA CLEARINGHOUSE · DUAL-PROGRAM CPI TOPOLOGY</text>
+  <text x="1240" y="41" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#0E8A56">60 OPCODES · 0 FLOATS · 0 µUSDC DRIFT</text>
+  <line x1="36" y1="56" x2="1244" y2="56" stroke="#DED9CE" stroke-width="1.5"/>
+
+  <!-- Connecting Spokes -->
+  <path d="M 386 168 L 484 228" stroke="#E54816" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arr-acc)"/>
+  <rect x="382" y="178" width="108" height="22" rx="11" fill="#FDECE6" stroke="#E54816" stroke-width="1.4"/>
+  <text x="436" y="193" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#E54816">0x47:0 · 4 GATES</text>
+
+  <path d="M 386 382 L 484 322" stroke="#0E8A56" stroke-width="2.6" marker-end="url(#arr-grn)"/>
+  <rect x="378" y="344" width="116" height="22" rx="11" fill="#E8F6EF" stroke="#0E8A56" stroke-width="1.4"/>
+  <text x="436" y="359" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#0E8A56">0x25/0x35 EARN</text>
+
+  <path d="M 894 168 L 796 228" stroke="#1E56D9" stroke-width="2.6" marker-end="url(#arr-blu)"/>
+  <rect x="790" y="178" width="112" height="22" rx="11" fill="#EDF2FC" stroke="#1E56D9" stroke-width="1.4"/>
+  <text x="846" y="193" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#1E56D9">0x4B SPL MARGIN</text>
+
+  <path d="M 894 382 L 796 322" stroke="#141413" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <rect x="794" y="344" width="104" height="22" rx="11" fill="#FFFFFF" stroke="#141413" stroke-width="1.4"/>
+  <text x="846" y="359" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#141413">0x8C ANTI-SNIPE</text>
+
+  <!-- CENTER HUB -->
+  <rect x="490" y="158" width="300" height="236" rx="22" fill="#141413"/>
+  <text x="640" y="194" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#8CE99A">MERIDIAN-PROGRAM · 44 OPS</text>
+  <text x="640" y="232" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#F6F3EC">Perps &amp; Predictions</text>
+  <text x="640" y="258" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#CFCAC0">Unified Clearinghouse Core</text>
+  <line x1="522" y1="276" x2="758" y2="276" stroke="#2F2D29" stroke-width="1.5"/>
+  <text x="640" y="302" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#B8B3A8">131,072 B Hybrid CLOB + pm-AMM</text>
+  <text x="640" y="324" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#B8B3A8">1,280 B SPAN · 4,096 B Simplex</text>
+  <rect x="524" y="344" width="232" height="28" rx="14" fill="#0E8A56"/>
+  <text x="640" y="362" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">ONE SHARED COLLATERAL POOL</text>
+
+  <!-- Q1 (Top-Left): Micro-Slab Firewall -->
+  <rect x="36" y="78" width="348" height="178" rx="16" fill="#FFFFFF" stroke="#E54816" stroke-width="2.2"/>
+  <text x="54" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#E54816">01 · ISOLATED MICRO-SLAB FIREWALL</text>
+  <text x="54" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#141413">Meme &amp; Community Markets (ID ≥ 32,768)</text>
+  <text x="54" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Liquidation forces opt_mlp_vault = None</text>
+  <text x="54" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• 3,285+ Pyth Lazer feeds · 20% creator fees</text>
+  <text x="54" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Graduates to core only after 4 on-chain gates</text>
+  <rect x="54" y="218" width="168" height="22" rx="6" fill="#FDECE6"/>
+  <text x="62" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#E54816">ZERO CORE LP CONTAGION</text>
+
+  <!-- Q2 (Bottom-Left): Earn Safety Vaults -->
+  <rect x="36" y="294" width="348" height="178" rx="16" fill="#FFFFFF" stroke="#0E8A56" stroke-width="2.2"/>
+  <text x="54" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#0E8A56">02 · EARN · 4-LAYER MTUVE &amp; PREDICT LP</text>
+  <text x="54" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#141413">Supply Liquidity, Earn Real Flow Yield</text>
+  <rect x="54" y="362" width="66" height="26" rx="6" fill="#141413"/><text x="87" y="379" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F6F3EC">SITG</text>
+  <text x="126" y="379" font-size="13" font-weight="700" fill="#5C584F">→</text>
+  <rect x="139" y="362" width="68" height="26" rx="6" fill="#E54816"/><text x="173" y="379" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">mTAIL</text>
+  <text x="213" y="379" font-size="13" font-weight="700" fill="#5C584F">→</text>
+  <rect x="226" y="362" width="56" height="26" rx="6" fill="#1E56D9"/><text x="254" y="379" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">mLP</text>
+  <text x="288" y="379" font-size="13" font-weight="700" fill="#5C584F">→</text>
+  <rect x="301" y="362" width="68" height="26" rx="6" fill="#0E8A56"/><text x="335" y="379" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">mUSD</text>
+  <text x="54" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• 55% Perp fees + 62% Note spreads → LPs</text>
+  <text x="54" y="436" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Senior ADL-exempt ($0 crash loss) + Predict LP</text>
+  <text x="54" y="458" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Vault SPL receipts pledge back as margin (0x4B)</text>
+
+  <!-- Q3 (Top-Right): 14 Structured Notes -->
+  <rect x="896" y="78" width="348" height="178" rx="16" fill="#FFFFFF" stroke="#1E56D9" stroke-width="2.2"/>
+  <text x="914" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#1E56D9">03 · 14 STRUCTURED NOTES (CPI · 16 OPS)</text>
+  <text x="914" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#141413">Yield Receipts Double as Trading Margin</text>
+  <text x="914" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Delta-Neutral, Protected, Covered &amp; Pro-Custom</text>
+  <text x="914" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Bundles live Perp + Predict legs (0x81/0x82)</text>
+  <text x="914" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Pledge SPL receipts (mBASIS-SOL) via 0x4B</text>
+  <rect x="914" y="218" width="204" height="22" rx="6" fill="#EDF2FC"/>
+  <text x="922" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#1E56D9">COMPOUNDING COLLATERAL LOOP</text>
+
+  <!-- Q4 (Bottom-Right): Fair-Genesis -->
+  <rect x="896" y="294" width="348" height="178" rx="16" fill="#FFFFFF" stroke="#141413" stroke-width="2.2"/>
+  <text x="914" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#141413">04 · FAIR-GENESIS AUCTIONS (0x88..0x90)</text>
+  <text x="914" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#141413">Anti-Sniper Uniform-Clearing Launches</text>
+  <text x="914" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• Sealed blind bids + VRF random close window</text>
+  <text x="914" y="396" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• 0x8C 50-slot Sum-Tree proof (50% slash bounty)</text>
+  <text x="914" y="418" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#46433D">• 0%-tax stop-loss vesting · boots core liquidity</text>
+  <rect x="914" y="434" width="194" height="22" rx="6" fill="#F6F3EC" stroke="#141413" stroke-width="1"/>
+  <text x="922" y="449" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#141413">SPOT · PERP · PREDICT · NOTE</text>
+
+  <!-- Bottom Footer Bar -->
+  <line x1="36" y1="504" x2="1244" y2="504" stroke="#DED9CE" stroke-width="1.5"/>
+  <text x="36" y="534" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#141413">meridian_</text>
+  <text x="122" y="534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6B675E">meridian-program: 6MG9Lp…TxtZG  |  meridian-structured: 6GDnut…asSq  |  ALT: L8pH2b…HpbL</text>
+  <text x="1244" y="534" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#141413">SOLANA DEVNET</text>
+</svg>

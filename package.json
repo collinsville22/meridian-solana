@@ -1,0 +1,19 @@
+{
+  "name": "meridian-solana",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test:sdk": "bun test packages/sdk",
+    "test:mm": "bun test services/mm-bot",
+    "typecheck:sdk": "tsc -p packages/sdk/tsconfig.json --noEmit",
+    "typecheck:mm": "tsc -p services/mm-bot/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "typescript": "5.9.3"
+  }
+}

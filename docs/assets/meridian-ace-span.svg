@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460">
+  <rect width="1280" height="460" rx="20" fill="#F6F3EC" stroke="#DED9CE" stroke-width="2"/>
+
+  <!-- Left Panel: ACE Priority Lanes -->
+  <rect x="30" y="28" width="596" height="404" rx="16" fill="#FFFFFF" stroke="#141413" stroke-width="2"/>
+  <text x="52" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="800" fill="#1E56D9">ACE UPPER-NIBBLE PRIORITY (opcode &gt;&gt; 4)</text>
+  <text x="52" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#141413">Cancels deterministically beat snipes.</text>
+
+  <!-- Slot finish line -->
+  <line x1="538" y1="108" x2="538" y2="394" stroke="#141413" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="488" y="96" width="100" height="20" rx="10" fill="#141413"/>
+  <text x="538" y="110" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#F6F3EC">SLOT COMMIT</text>
+
+  <!-- Tier 0 -->
+  <rect x="52" y="128" width="552" height="44" rx="10" fill="#F6F3EC" stroke="#DCD7CC" stroke-width="1.2"/>
+  <rect x="60" y="136" width="66" height="28" rx="6" fill="#141413"/>
+  <text x="93" y="154" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#F6F3EC">TIER 0</text>
+  <text x="138" y="154" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#141413">Pyth Lazer Oracle Sync (0x02)</text>
+  <rect x="498" y="137" width="84" height="26" rx="13" fill="#141413"/>
+  <text x="540" y="154" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8CE99A">LANDS 1st</text>
+
+  <!-- Tier 1 Winner -->
+  <rect x="52" y="182" width="552" height="48" rx="10" fill="#E8F6EF" stroke="#0E8A56" stroke-width="2"/>
+  <rect x="60" y="192" width="66" height="28" rx="6" fill="#0E8A56"/>
+  <text x="93" y="210" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#FFFFFF">TIER 1</text>
+  <text x="138" y="205" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#0E8A56">Market Maker Cancel (0x10)</text>
+  <text x="138" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#1F593D">Pulls stale quotes safely → tighter spreads</text>
+  <rect x="478" y="193" width="96" height="26" rx="13" fill="#0E8A56"/>
+  <text x="526" y="210" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">CANCEL ✓</text>
+
+  <!-- Tier 2 -->
+  <rect x="52" y="240" width="552" height="42" rx="10" fill="#F6F3EC" stroke="#DCD7CC" stroke-width="1.2"/>
+  <rect x="60" y="247" width="66" height="28" rx="6" fill="#1E56D9"/>
+  <text x="93" y="265" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#FFFFFF">TIER 2</text>
+  <text x="138" y="265" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#141413">Liquidations &amp; Disputes (0x20/25)</text>
+  <rect x="466" y="248" width="84" height="26" rx="13" fill="#1E56D9"/>
+  <text x="508" y="265" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">3rd · 0x20</text>
+
+  <!-- Tier 3 -->
+  <rect x="52" y="292" width="552" height="42" rx="10" fill="#F6F3EC" stroke="#DCD7CC" stroke-width="1.2"/>
+  <rect x="60" y="299" width="66" height="28" rx="6" fill="#5C584F"/>
+  <text x="93" y="317" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#FFFFFF">TIER 3</text>
+  <text x="138" y="317" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#141413">Maker Posts &amp; LP Deposits (0x30)</text>
+  <rect x="454" y="300" width="84" height="26" rx="13" fill="#5C584F"/>
+  <text x="496" y="317" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">4th · 0x30</text>
+
+  <!-- Tier 4 Blocked -->
+  <rect x="52" y="344" width="552" height="48" rx="10" fill="#FDECE6" stroke="#E54816" stroke-width="1.8"/>
+  <rect x="60" y="354" width="66" height="28" rx="6" fill="#E54816"/>
+  <text x="93" y="372" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#FFFFFF">TIER 4</text>
+  <text x="138" y="367" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="800" fill="#E54816">Aggressive Takers / Snipers (0x40)</text>
+  <text x="138" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#7D290E">Executes last · Ed25519 locked to 0xFFFF</text>
+  <rect x="440" y="355" width="90" height="26" rx="13" fill="#E54816"/>
+  <text x="485" y="372" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">SNIPER ✗</text>
+
+  <!-- Right Panel: 8-Node SPAN Cross-Margin & 0x46 Atomic Hedge -->
+  <rect x="654" y="28" width="596" height="404" rx="16" fill="#FFFFFF" stroke="#141413" stroke-width="2"/>
+  <text x="676" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="800" fill="#0E8A56">8-NODE SPAN-ON-SVM · OPCODE 0x46 ATOMIC HEDGE</text>
+  <text x="676" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#141413">Pair Perp + Prediction → −50% Margin.</text>
+
+  <!-- Graph Axes -->
+  <line x1="696" y1="226" x2="1216" y2="226" stroke="#141413" stroke-width="1.6"/>
+  <line x1="696" y1="112" x2="696" y2="322" stroke="#141413" stroke-width="1.8"/>
+
+  <!-- Pin Cliff Zone -->
+  <rect x="936" y="114" width="38" height="206" fill="rgba(229,72,22,0.10)"/>
+  <text x="955" y="130" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#E54816">{K−,K+}</text>
+
+  <!-- Dashed Perp Line -->
+  <path d="M 716 308 L 1200 132" fill="none" stroke="#1E56D9" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Dashed Binary Step Hedge -->
+  <path d="M 716 156 L 940 156 L 970 278 L 1200 278" fill="none" stroke="#E54816" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Combined Compressed Envelope -->
+  <path d="M 716 226 L 716 248 L 940 202 L 970 250 L 1200 200 L 1200 226 Z" fill="rgba(14,138,86,0.16)"/>
+  <path d="M 716 248 L 940 202 L 970 250 L 1200 200" fill="none" stroke="#0E8A56" stroke-width="3.8"/>
+
+  <!-- Legend -->
+  <line x1="704" y1="344" x2="724" y2="344" stroke="#1E56D9" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <text x="730" y="348" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#1E56D9">SOL-PERP</text>
+  <line x1="816" y1="344" x2="836" y2="344" stroke="#E54816" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <text x="842" y="348" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#E54816">EVENT HEDGE</text>
+  <line x1="948" y1="344" x2="968" y2="344" stroke="#0E8A56" stroke-width="3.6"/>
+  <text x="974" y="348" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#0E8A56">COMBINED SPAN (−50% IM)</text>
+
+  <!-- Bottom 2 Metric Pills -->
+  <rect x="676" y="368" width="268" height="46" rx="10" fill="#141413"/>
+  <text x="692" y="388" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#8CE99A">1,280 B MarginAccount</text>
+  <text x="692" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#D5D0C5">4 Perp slots + 8 Outcome slots together</text>
+
+  <rect x="958" y="368" width="270" height="46" rx="10" fill="#E8F6EF" stroke="#0E8A56" stroke-width="1.5"/>
+  <text x="974" y="388" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#0E8A56">ANTI-GRIEF JUMP-CVaR</text>
+  <text x="974" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#1F593D">IM widens ≤50% · MM capped at 1.25×</text>
+</svg>

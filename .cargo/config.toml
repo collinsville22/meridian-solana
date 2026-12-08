@@ -1,0 +1,15 @@
+# Hardware-safe defaults for 2C/4T 8GB RAM development hosts.
+# Note: Do NOT hardcode a Windows target-dir here so Linux CI and WSL2 SBF builds remain portable;
+# `scripts/safe-exec.ps1` sets CARGO_TARGET_DIR = "$CARGO_TARGET_DIR" on Windows,
+# and `.github/workflows/svm-verify.yml` overrides CARGO_BUILD_JOBS on multi-core cloud runners.
+
+[build]
+jobs = 2
+
+[env]
+RUST_TEST_THREADS = "1"
+
+[alias]
+check-fast = "check --workspace"
+clippy-strict = "clippy --workspace --all-targets -- -D warnings"
+test-host = "test --workspace"

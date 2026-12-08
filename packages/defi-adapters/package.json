@@ -1,0 +1,31 @@
+{
+  "name": "@meridian/defi-adapters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser-math": "./src/browser_math.ts",
+    "./constants": "./src/constants.ts",
+    "./nav-oracle": "./src/nav_oracle.ts",
+    "./jupiter-amm": "./src/jupiter_amm.ts",
+    "./kamino-adapter": "./src/kamino_adapter.ts",
+    "./marginfi-adapter": "./src/marginfi_adapter.ts",
+    "./jito-bam": "./src/jito_bam.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@meridian/sdk": "workspace:*",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "typescript": "5.9.3"
+  }
+}
